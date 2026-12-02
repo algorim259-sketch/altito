@@ -7,6 +7,7 @@ const money = n => `<bdi class="nowrap">₪${n}</bdi>`;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mod = (a, n) => ((a % n) + n) % n;
 
+if (/palette=bordeaux/.test(location.search)) document.documentElement.classList.add("bordeaux");
 let lang = "he";
 try { lang = localStorage.getItem("altito-lang") || (navigator.language || "he").slice(0, 2); } catch (e) {}
 if (!I[lang]) lang = "he";
@@ -83,20 +84,24 @@ const SPOTS = [ // x, y (% du stage), largeur %, rotation
   [13, 19, 25, -20], [86, 15, 21, 25], [11, 76, 21, 10], [86, 82, 23, -30], [52, 4, 16, 40]];
 const SCALE = { "basil-1": .95, "basil-2": .95, "basil-3": .9, cherry: .8, "cherry-vine": 1, "garlic-1": .8, "garlic-2": .75, "garlic-3": .75,
   mozzarella: .7, "mozzarella-2": .7, mushroom: 1.15, truffle: .95, parmesan: .95, olives: 1, onion: 1.05, "onion-half": .9, anchovy: 1 };
-function showTops(p, first) {
-  if (D.showTops === false) { topsBox.innerHTML = ""; return; }
-  $$(".top-i", topsBox).forEach(el => { el.classList.remove("enter", "idle"); el.classList.add("leave"); setTimeout(() => el.remove(), 460); });
-  p.tops.forEach((k, i) => {
-    let [x, y, w, r] = SPOTS[i]; w *= SCALE[k] || 1;
+function showTops(p, first, box = topsBox, spots = SPOTS) {
+  if (D.showTops === false) { box.innerHTML = ""; return; }
+  $$(".top-i", box).forEach(el => { el.classList.remove("enter", "idle"); el.classList.add("leave"); setTimeout(() => el.remove(), 460); });
+  (p.tops || []).forEach((k, i) => {
+    if (!spots[i]) return;
+    let [x, y, w, r] = spots[i]; w *= SCALE[k] || 1;
     if (rtl()) x = 100 - x;
     const el = document.createElement("div");
     el.className = "top-i enter";
     el.style.cssText = `--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--fx:${(x - 50) * 9}px;--fy:${(y - 50) * 9}px;animation-delay:${first ? 200 + i * 90 : 380 + i * 90}ms`;
     el.innerHTML = `<img src="img/ing/${k}.webp" alt="" draggable="false">`;
     el.addEventListener("animationend", () => { if (el.classList.contains("enter")) { el.classList.remove("enter"); el.classList.add("idle"); } }, { once: true });
-    topsBox.appendChild(el);
+    box.appendChild(el);
   });
 }
+
+// autour de l'assiette de pâtes (le coin bas côté début reste libre pour la légende)
+const PA_SPOTS = [[8, 11, 32, -20], [92, 9, 27, 25], [96, 52, 24, 10], [87, 91, 29, -30]];
 
 function heroText(anim) {
   const p = D.pizzas[cur()];
@@ -193,6 +198,7 @@ function serve(i) {
   setTimeout(() => {
     plate.src = `img/pasta-${D.pastas[i].id}.webp`; pastaCaption();
     plate.classList.remove("out"); void plate.offsetWidth; plate.classList.add("in");
+    showTops(D.pastas[i], false, $("#paTops"), PA_SPOTS);
     plating = false;
   }, reduced ? 0 : 380);
 }
@@ -258,7 +264,7 @@ function applyLang(l, first) {
   $$("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   $("#pzTotal").textContent = N;
-  layout(); heroText(false); showTops(D.pizzas[cur()], true);
+  layout(); heroText(false); showTops(D.pizzas[cur()], true); showTops(D.pastas[pastaIdx], true, $("#paTops"), PA_SPOTS);
   renderPizzaRows(); renderPastaRows(); renderDishes(false); renderDrinks(); renderHours();
 }
 $(".langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.lang !== lang) applyLang(b.dataset.lang); });
