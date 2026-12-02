@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altito Pizza Pasta Vino</title>
+<meta name="description" content="ALTITO — pizzeria napolitaine, pâtes fraîches et vins italiens, casher, Tours Azrieli, Tel Aviv.">
+<link rel="icon" href="img/logo-sign.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="ALTITO">
+    <img src="img/logo-sign.png" alt="" width="44" height="44"><span>ALTITO</span>
+  </a>
+  <nav class="nav" aria-label="Menu">
+    <a href="#pizzas" data-t="navPizza"></a>
+    <a href="#pastas" data-t="navPasta"></a>
+    <a href="#menu" data-t="navMenu"></a>
+    <a href="#drinks" data-t="navDrinks"></a>
+    <a href="#visit" data-t="navVisit"></a>
+  </nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="he" lang="he">עב</button><button data-lang="en" lang="en">EN</button><button data-lang="fr" lang="fr">FR</button>
+  </div>
+  <a class="btn btn-order js-order" href="#" data-t="order"></a>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="kosher"><span class="dot"></span><span data-t="kosher"></span></p>
+    <h1 data-t="heroTitle"></h1>
+    <p class="lead" data-t="heroLead"></p>
+    <div class="cta">
+      <a class="btn btn-yellow" href="#pizzas" data-t="heroSpin"></a>
+      <a class="btn btn-ghost js-order" href="#" data-t="order"></a>
+    </div>
+  </div>
+  <div class="hero-pic" aria-hidden="true">
+    <div class="plate-ring"></div>
+    <img class="hero-pizza" src="img/pizza-basilico.webp" alt="">
+    <img class="hero-side s1" src="img/pasta-arrabbiata.webp" alt="">
+    <img class="hero-side s2" src="img/pizza-tartufo.webp" alt="">
+    <svg class="leaf l1" viewBox="0 0 60 30"><use href="#leaf"/></svg>
+    <svg class="leaf l2" viewBox="0 0 60 30"><use href="#leaf"/></svg>
+    <svg class="leaf l3" viewBox="0 0 60 30"><use href="#leaf"/></svg>
+    <svg class="tom t1" viewBox="0 0 40 40"><use href="#tomato"/></svg>
+    <svg class="tom t2" viewBox="0 0 40 40"><use href="#tomato"/></svg>
+    <div class="sticker"><b dir="ltr">48–72h</b><span data-t="dough"></span></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<!-- PIZZA ROULETTE -->
+<section class="band pizzas" id="pizzas">
+  <div class="sec-head">
+    <h2 data-t="pizzaTitle"></h2>
+    <p data-t="pizzaLead"></p>
+  </div>
+  <div class="roulette">
+    <div class="wheel-box" dir="ltr">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="wheel" id="wheel"></div>
+      <button class="hub" id="spin" type="button"><span data-t="spin"></span></button>
+      <div class="bulbs" id="bulbs" aria-hidden="true"></div>
+    </div>
+    <article class="card pick" id="pizzaCard" aria-live="polite"></article>
+  </div>
+  <div class="chips" id="pizzaChips" role="tablist"></div>
+</section>
+
+<!-- PASTA MACHINE -->
+<section class="band pastas" id="pastas">
+  <div class="sec-head">
+    <h2 data-t="pastaTitle"></h2>
+    <p data-t="pastaLead"></p>
+  </div>
+  <div class="machine-wrap">
+    <div class="machine" dir="ltr">
+      <svg viewBox="0 0 420 300" class="mach" id="mach" aria-hidden="true">
+        <defs>
+          <linearGradient id="steel" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".55" stop-color="#c9ccd0"/><stop offset="1" stop-color="#8f949b"/></linearGradient>
+          <linearGradient id="steelS" x1="0" x2="1"><stop offset="0" stop-color="#a7acb3"/><stop offset="1" stop-color="#e9eaec"/></linearGradient>
+        </defs>
+        <ellipse cx="200" cy="286" rx="150" ry="10" fill="#000" opacity=".15"/>
+        <rect x="70" y="236" width="260" height="44" rx="10" fill="#E63B2E"/>
+        <rect x="70" y="236" width="260" height="10" rx="5" fill="#ff6a55"/>
+        <rect x="95" y="40" width="210" height="200" rx="26" fill="url(#steel)" stroke="#6d727a" stroke-width="3"/>
+        <rect x="112" y="58" width="176" height="18" rx="9" fill="#5e636a"/>
+        <rect x="120" y="62" width="160" height="10" rx="5" fill="#2b2e33"/>
+        <circle cx="150" cy="150" r="34" fill="url(#steelS)" stroke="#6d727a" stroke-width="3"/>
+        <circle cx="250" cy="150" r="34" fill="url(#steelS)" stroke="#6d727a" stroke-width="3"/>
+        <g id="rollerA"><path d="M150 120v60M120 150h60" stroke="#8f949b" stroke-width="4"/></g>
+        <g id="rollerB"><path d="M250 120v60M220 150h60" stroke="#8f949b" stroke-width="4"/></g>
+        <rect x="128" y="212" width="144" height="14" rx="7" fill="#2b2e33"/>
+        <text x="200" y="110" text-anchor="middle" class="mach-label">ALTITO</text>
+        <g id="crank">
+          <rect x="300" y="142" width="80" height="16" rx="8" fill="#6d727a"/>
+          <circle cx="305" cy="150" r="16" fill="#4a4e55"/>
+          <rect x="366" y="112" width="26" height="46" rx="13" fill="#E63B2E" stroke="#a2231a" stroke-width="3"/>
+        </g>
+      </svg>
+      <svg class="noodles" id="noodles" viewBox="0 0 160 160" aria-hidden="true"></svg>
+      <div class="plate-spot"><img id="pastaPlate" src="img/pasta-pomodoro.webp" alt=""></div>
+    </div>
+    <div class="pasta-side">
+      <article class="card pick" id="pastaCard" aria-live="polite"></article>
+      <button class="btn btn-red crank-btn" id="crankBtn" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="crank"></span></button>
+    </div>
+  </div>
+  <div class="chips" id="pastaChips" role="tablist"></div>
+</section>
+
+<!-- MENU -->
+<section class="band menu" id="menu">
+  <div class="sec-head">
+    <h2 data-t="menuTitle"></h2>
+    <p data-t="menuLead"></p>
+  </div>
+  <div class="tabs" role="tablist" id="menuTabs">
+    <button role="tab" data-g="starters" data-t="starters"></button>
+    <button role="tab" data-g="salads" data-t="salads"></button>
+    <button role="tab" data-g="desserts" data-t="desserts"></button>
+  </div>
+  <div class="grid" id="dishGrid"></div>
+</section>
+
+<!-- DRINKS -->
+<section class="band drinks" id="drinks">
+  <div class="sec-head"><h2 data-t="drinksTitle"></h2><p data-t="drinksLead"></p></div>
+  <div class="drink-cols">
+    <div class="drink-box wine">
+      <h3 data-t="wines"></h3>
+      <div class="scroll"><table class="wine-t"><thead><tr><th data-t="wineName"></th><th data-t="glass"></th><th data-t="bottle"></th></tr></thead><tbody id="wineRows"></tbody></table></div>
+    </div>
+    <div class="drink-box"><h3 data-t="coffee"></h3><ul class="list" id="coffeeList"></ul></div>
+    <div class="drink-box"><h3 data-t="soft"></h3><ul class="list" id="softList"></ul></div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="band visit" id="visit">
+  <div class="visit-grid">
+    <div>
+      <h2 data-t="visitTitle"></h2>
+      <p class="lead" data-t="about"></p>
+      <p class="addr"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--yellow)"/></svg><span data-t="address"></span></p>
+      <p class="addr"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg><a class="js-tel" href="#"></a></p>
+      <p class="note" data-t="pickup"></p>
+      <div class="cta">
+        <a class="btn btn-red js-maps" href="#" data-t="directions"></a>
+        <a class="btn btn-ghost-dark js-order" href="#" data-t="order"></a>
+      </div>
+    </div>
+    <div class="hours card">
+      <h3 data-t="hoursTitle"></h3>
+      <ul id="hoursList"></ul>
+      <p class="today" id="todayNote"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <img src="img/logo-tag.png" alt="ALTITO" class="foot-logo" width="160" height="160">
+    <div class="foot-links">
+      <a class="js-insta" href="#">Instagram @altito.tlv</a>
+      <a class="js-ios" href="#">App Store</a>
+      <a class="js-android" href="#">Google Play</a>
+      <a class="js-review" href="#" data-t="review"></a>
+    </div>
+    <p class="small" data-t="footNote"></p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 60 30"><path d="M2 15C14 0 40-2 58 15 40 32 14 30 2 15z" fill="#2E9B4F"/><path d="M4 15h50" stroke="#1d6b36" stroke-width="2"/></symbol>
+  <symbol id="tomato" viewBox="0 0 40 40"><circle cx="20" cy="22" r="16" fill="#E63B2E"/><circle cx="14" cy="17" r="4" fill="#ff8a7a"/><path d="M20 8l3-5M20 8l-6-3M20 8l6 1M20 8l-3 5" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="chili" viewBox="0 0 24 24"><path d="M6 20c8 0 13-6 14-12l-3-1c-1 5-5 9-11 10z" fill="#E63B2E"/><path d="M19 7c0-2 1-3 3-4" stroke="#1F8A4C" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<script src="data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
