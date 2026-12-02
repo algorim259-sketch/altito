@@ -137,7 +137,7 @@ h3{font-size:22px;font-weight:500}
 .pa-stage .tops{z-index:2}
 .pa-stage{position:relative;width:min(100%,560px);aspect-ratio:1;justify-self:start;display:grid;place-items:center}
 .pa-stage::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,var(--plate1) 0%,var(--plate2) 62%,transparent 63%),repeating-conic-gradient(from 0deg,rgb(var(--tint) / .05) 0 2deg,transparent 2deg 12deg);box-shadow:0 0 0 1px var(--line)}
-.plate{position:relative;width:84%;border-radius:50%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));z-index:1}
+.plate{position:relative;width:84%;height:auto;aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));z-index:1}
 .plate.in{animation:plate-in .95s cubic-bezier(.2,.8,.2,1) both}
 .plate.out{animation:plate-out .45s cubic-bezier(.5,0,.8,.4) forwards}
 .plate.idle{animation:plate-spin 60s linear infinite}
