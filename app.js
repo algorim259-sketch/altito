@@ -7,7 +7,7 @@ const money = n => `<bdi class="nowrap">₪${n}</bdi>`;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mod = (a, n) => ((a % n) + n) % n;
 
-if (/palette=bordeaux/.test(location.search)) document.documentElement.classList.add("bordeaux");
+{ const m = location.search.match(/palette=(bordeaux|blanc)/); if (m) document.documentElement.classList.add(m[1]); }
 let lang = "he";
 try { lang = localStorage.getItem("altito-lang") || (navigator.language || "he").slice(0, 2); } catch (e) {}
 if (!I[lang]) lang = "he";
