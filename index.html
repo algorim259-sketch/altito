@@ -3,10 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Altito Pizza Pasta Vino</title>
-<meta name="description" content="ALTITO — pizzeria napolitaine, pâtes et vins italiens, casher, Tours Azrieli, Tel Aviv.">
+<title>ALTITO | פיצה כשרה בעזריאלי · Pizza casher Azrieli Tel Aviv</title>
+<meta name="description" content="ALTITO – פיצה נפוליטנית כשרה, פסטות ויין איטלקי במגדלי עזריאלי, תל אביב. Kosher Neapolitan pizza, pasta and Italian wine at Azrieli Towers, Tel Aviv. Pizza casher Azrieli Tel Aviv.">
 <meta name="theme-color" content="#3B0D18">
 <link rel="icon" href="img/logo-sign.png">
+<!-- Aperçu de partage (WhatsApp, Facebook…). À changer pour https://altito.co.il/ quand le domaine sera branché. -->
+<meta property="og:type" content="restaurant">
+<meta property="og:site_name" content="ALTITO">
+<meta property="og:title" content="ALTITO · פיצה, פסטה ויין · Pizza casher Azrieli">
+<meta property="og:description" content="פיצה נפוליטנית כשרה במגדלי עזריאלי, תל אביב · Kosher Neapolitan pizza at Azrieli Towers, Tel Aviv">
+<meta property="og:url" content="https://algorim259-sketch.github.io/altito/">
+<meta property="og:image" content="https://algorim259-sketch.github.io/altito/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://algorim259-sketch.github.io/altito/img/og.jpg">
+<link rel="canonical" href="https://algorim259-sketch.github.io/altito/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"ALTITO","description":"Kosher Neapolitan pizza, pasta and Italian wine bar at Azrieli Towers, Tel Aviv","servesCuisine":["Italian","Pizza","Pasta"],"priceRange":"₪₪","telephone":"+972557738980","image":"https://algorim259-sketch.github.io/altito/img/og.jpg","url":"https://algorim259-sketch.github.io/altito/","address":{"@type":"PostalAddress","streetAddress":"Azrieli Towers, Menachem Begin Rd","addressLocality":"Tel Aviv-Yafo","postalCode":"6701101","addressCountry":"IL"},"geo":{"@type":"GeoCoordinates","latitude":32.0745355,"longitude":34.7915148},"sameAs":["https://www.instagram.com/altito.tlv"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"11:30","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"20:00","closes":"23:00"}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600&display=swap">
@@ -14,19 +32,20 @@
 </head>
 <body>
 
+<a class="skip" href="#menu" data-t="skip"></a>
+
 <header class="top" id="top">
   <a class="brand" href="#home" aria-label="ALTITO"><img src="img/logo-sign.png" alt="" width="36" height="36"><span>ALTITO</span></a>
   <nav class="nav" aria-label="Menu">
-    <a href="#pizza-menu" data-t="navPizza"></a>
+    <a href="#home" data-t="navPizza"></a>
     <a href="#pastas" data-t="navPasta"></a>
     <a href="#menu" data-t="navMenu"></a>
-    <a href="#drinks" data-t="navDrinks"></a>
     <a href="#visit" data-t="navVisit"></a>
   </nav>
   <div class="langs" role="group" aria-label="Language">
     <button type="button" data-lang="he" lang="he">עב</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button>
   </div>
-  <a class="btn btn-wine js-order" href="#" data-t="order"></a>
+  <button class="btn btn-wine cart-open" type="button"><span data-t="cart"></span><span class="badge" hidden></span></button>
 </header>
 
 <main>
@@ -38,8 +57,8 @@
     <p class="pz-desc" id="pzDesc"></p>
     <div class="pz-meta">
       <span class="price-big" id="pzPrice"></span>
-      <button class="btn btn-wine" type="button" id="pzDetails" data-t="details"></button>
-      <a class="btn btn-line js-order" href="#" data-t="order"></a>
+      <button class="btn btn-wine" type="button" id="pzAdd"><span aria-hidden="true">+</span> <span data-t="add"></span></button>
+      <button class="btn btn-line" type="button" id="pzDetails" data-t="details"></button>
     </div>
     <div class="pager">
       <button class="arrow" type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -55,20 +74,14 @@
   </div>
 </section>
 
-<div class="facts">
-  <span data-t="f1"></span><span data-t="f2"></span><span data-t="f3"></span><span data-t="f4"></span>
+<!-- Preuves : casher, Google, Instagram, itinéraire -->
+<div class="proof">
+  <span class="pf"><b>✓</b> <span data-t="f3"></span></span>
+  <span class="pf"><b>48–72h</b> <span data-t="f1short"></span></span>
+  <a class="pf js-gmaps" href="#"><b>★</b> <span data-t="proofGoogle"></span></a>
+  <a class="pf js-insta" href="#"><b>@</b> altito.tlv</a>
+  <a class="pf js-maps" href="#"><b>➜</b> <span data-t="f4"></span></a>
 </div>
-
-<!-- CARTE DES PIZZAS -->
-<section class="band pizza-menu" id="pizza-menu">
-  <figure class="pm-photo"><img src="img/photo-tartufo.webp" alt="" width="900" height="1200" loading="lazy"></figure>
-  <div class="pm-list">
-    <h2 data-t="pizzaMenu"></h2>
-    <p class="lead" data-t="pizzaMenuLead"></p>
-    <ul class="rows" id="pizzaRows"></ul>
-    <p class="note" data-t="extras"></p>
-  </div>
-</section>
 
 <!-- PÂTES -->
 <section class="band pastas" id="pastas">
@@ -81,54 +94,37 @@
       <button class="arrow" type="button" id="paNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       <span class="progress"><i id="paBar"></i></span>
     </div>
-    <ul class="rows" id="pastaRows" role="listbox"></ul>
+    <ul class="rows" id="pastaRows"></ul>
   </div>
   <div class="pa-stage">
     <svg class="steam" viewBox="0 0 200 160" aria-hidden="true">
       <path d="M60 150c-14-24 14-38 0-62s14-38 0-62"/><path d="M100 150c-14-24 14-38 0-62s14-38 0-62"/><path d="M140 150c-14-24 14-38 0-62s14-38 0-62"/>
     </svg>
-    <img id="pastaPlate" class="plate idle" src="img/pasta-pomodoro.webp" alt="">
+    <img id="pastaPlate" class="plate idle" src="img/pasta-pomodoro.webp" alt="" width="560" height="560">
     <div class="tops" id="paTops" aria-hidden="true"></div>
     <div class="pa-caption"><b id="paName"></b><span id="paPrice"></span></div>
   </div>
 </section>
 
-<!-- ENTRÉES / SALADES / DESSERTS -->
+<!-- LA CARTE : tout le menu en onglets -->
 <section class="band menu" id="menu">
   <div class="sec-head">
     <h2 data-t="menuTitle"></h2>
-    <div class="tabs" role="tablist" id="menuTabs">
+    <div class="tabs scroll" role="tablist" id="menuTabs">
+      <button type="button" role="tab" data-g="pizzas" data-t="tabPizzas"></button>
       <button type="button" role="tab" data-g="starters" data-t="starters"></button>
       <button type="button" role="tab" data-g="salads" data-t="salads"></button>
       <button type="button" role="tab" data-g="desserts" data-t="desserts"></button>
+      <button type="button" role="tab" data-g="wines" data-t="wines"></button>
+      <button type="button" role="tab" data-g="drinks" data-t="tabDrinks"></button>
     </div>
   </div>
-  <div class="grid" id="dishGrid"></div>
-</section>
-
-<!-- BOISSONS -->
-<section class="band drinks" id="drinks">
-  <div class="sec-head">
-    <h2 data-t="drinksTitle"></h2>
-    <div class="scroll-btns">
-      <button class="arrow" type="button" id="winePrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="arrow" type="button" id="wineNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <p class="lead" data-t="drinksLead"></p>
-  </div>
-  <div class="wine-rail" id="wineRail" tabindex="0"></div>
-  <div class="drink-split">
-    <div class="drink-box">
-      <h3 data-t="soft"></h3>
-      <div class="soft-grid" id="softGrid"></div>
-    </div>
-    <div class="drink-box coffee"><h3 data-t="coffee"></h3><ul class="list" id="coffeeList"></ul></div>
-  </div>
+  <div id="menuPanel" role="tabpanel"></div>
 </section>
 
 <!-- INFOS -->
 <section class="band visit" id="visit">
-  <figure class="v-photo"><img src="img/photo-focaccia.webp" alt="" width="900" height="1200" loading="lazy"></figure>
+  <figure class="v-photo"><img src="img/photo-focaccia.webp" alt="" data-alt="altFocaccia" width="900" height="1200" loading="lazy"></figure>
   <div class="v-info">
     <h2 data-t="visitTitle"></h2>
     <p class="lead" data-t="about"></p>
@@ -138,8 +134,9 @@
       <dt data-t="serviceL"></dt><dd data-t="pickup"></dd>
     </dl>
     <div class="cta">
-      <a class="btn btn-wine js-order" href="#" data-t="order"></a>
+      <button class="btn btn-wine cart-open" type="button" data-t="order"></button>
       <a class="btn btn-line js-maps" href="#" data-t="directions"></a>
+      <a class="btn btn-line js-gmaps" href="#" data-t="proofGoogle"></a>
     </div>
   </div>
   <div class="hours">
@@ -153,20 +150,54 @@
 <footer class="foot">
   <div class="foot-in">
     <img src="img/logo-sign.png" alt="ALTITO" class="foot-logo" width="56" height="56">
-    <nav class="foot-links">
+    <nav class="foot-links" aria-label="Links">
       <a class="js-insta" href="#">Instagram @altito.tlv</a>
+      <a class="js-gmaps" href="#">Google Maps</a>
+      <a class="js-review" href="#" data-t="review"></a>
       <a class="js-ios" href="#">App Store</a>
       <a class="js-android" href="#">Google Play</a>
-      <a class="js-review" href="#" data-t="review"></a>
     </nav>
     <p class="small" data-t="footNote"></p>
   </div>
 </footer>
 
+<!-- Barre panier fixe (mobile : toujours visible ; ordinateur : dès qu'il y a un article) -->
+<div class="cartbar" id="cartbar">
+  <button type="button" class="cart-open cb-btn">
+    <span class="cb-l"><span class="badge" hidden></span><span id="cbLabel"></span></span>
+    <span class="cb-r" id="cbTotal"></span>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <!-- Fiche détaillée -->
 <dialog class="sheet" id="sheet">
   <button class="close" type="button" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="sheet-in" id="sheetBody"></div>
+</dialog>
+
+<!-- Panier -->
+<dialog class="sheet cart" id="cart">
+  <button class="close" type="button" id="cartClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="cart-in">
+    <h2 data-t="cartTitle"></h2>
+    <p class="note" data-t="pickupNote"></p>
+    <ul class="cart-list" id="cartList"></ul>
+    <p class="cart-empty" id="cartEmpty" data-t="cartEmpty"></p>
+    <div class="cart-total"><span data-t="total"></span><b id="cartTotal"></b></div>
+    <form class="cart-form" id="cartForm">
+      <label for="cName" data-t="yourName"></label>
+      <input id="cName" name="name" autocomplete="name">
+      <label for="cNote" data-t="orderNote"></label>
+      <textarea id="cNote" name="note" rows="2"></textarea>
+      <button class="btn btn-wine wa" type="submit" id="cartSend"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5 0a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-t="sendWa"></span></button>
+      <div class="cart-alt">
+        <a class="btn btn-line js-tel-btn" href="#" data-t="call"></a>
+        <span class="note"><span data-t="orApp"></span> <a class="js-ios" href="#">App Store</a> · <a class="js-android" href="#">Google Play</a></span>
+      </div>
+    </form>
+  </div>
 </dialog>
 
 <script src="data.js"></script>

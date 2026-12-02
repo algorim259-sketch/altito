@@ -5,6 +5,8 @@ window.ALTITO = {
   orderUrl: "https://altito.co.il/",            // lien de commande BringIt (à mettre à jour si le site prend le domaine)
   phone: "055-773-8980",
   phoneIntl: "+972557738980",
+  whatsapp: "972557738980",                     // numéro WhatsApp qui reçoit les commandes (à confirmer avec le restaurant)
+  gmaps: "https://www.google.com/maps/search/?api=1&query=ALTITO%20Azrieli&query_place_id=ChIJUSnUErZLHRUR7i_06zwVoBE",
   instagram: "https://www.instagram.com/altito.tlv",
   ios: "https://apps.apple.com/us/app/altito/id6816015521",
   android: "https://play.google.com/store/apps/details?id=com.bringit.altito",
