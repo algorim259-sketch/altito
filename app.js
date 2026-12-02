@@ -5,214 +5,206 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = n => `<bdi class="nowrap">₪${n}</bdi>`;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mod = (a, n) => ((a % n) + n) % n;
 
 let lang = "he";
 try { lang = localStorage.getItem("altito-lang") || (navigator.language || "he").slice(0, 2); } catch (e) {}
 if (!I[lang]) lang = "he";
 const t = k => I[lang][k];
+const rtl = () => lang === "he";
+const parts = s => s.split(/ · |, /).map(x => x.trim()).filter(Boolean);
 
-/* ---------- links ---------- */
+/* ---------- liens ---------- */
 $$(".js-order").forEach(a => { a.href = D.orderUrl; });
 $$(".js-tel").forEach(a => { a.href = "tel:" + D.phoneIntl; a.textContent = D.phone; a.dir = "ltr"; });
 $$(".js-maps").forEach(a => { a.href = D.maps; });
 $(".js-insta").href = D.instagram; $(".js-ios").href = D.ios; $(".js-android").href = D.android; $(".js-review").href = D.review;
 
-/* ---------- pizza roulette ---------- */
-const wheel = $("#wheel"), box = $(".wheel-box"), N = D.pizzas.length, STEP = 360 / N;
-let rot = 0, pizzaIdx = 0, busy = false;
-wheel.innerHTML = D.pizzas.map((p, i) =>
-  `<div class="slot" style="transform:rotate(${i * STEP}deg) translateY(-104%)"><img src="img/pizza-${p.id}.webp" alt="" draggable="false"></div>`).join("");
-$("#bulbs").innerHTML = Array.from({ length: 24 }, (_, i) => {
-  const a = i / 24 * Math.PI * 2;
-  return `<i style="left:${50 + 50.5 * Math.sin(a)}%;top:${50 - 50.5 * Math.cos(a)}%"></i>`;
-}).join("");
-const slots = $$(".slot", wheel);
-const norm = a => ((a % 360) + 360) % 360;
-const idxAt = r => Math.round(norm(-r) / STEP) % N;
-
-function setRot(r, ms, ease) {
-  rot = r;
-  wheel.style.transition = ms ? `transform ${ms}ms ${ease || "cubic-bezier(.12,.7,.15,1)"}` : "none";
-  wheel.style.transform = `rotate(${r}deg)`;
+/* ---------- fiche détaillée ---------- */
+const sheet = $("#sheet");
+function openSheet(item, img, round) {
+  $("#sheetBody").innerHTML = `
+    <img class="im${round ? "" : " sq"}" src="${esc(img)}" alt="">
+    <div><h2>${esc(item.name[lang])}${item.hot ? `<span class="hot">${esc(t("hot"))}</span>` : ""}</h2>
+      <span class="pr">${money(item.price)}</span>
+      <h4>${esc(t("toppings"))}</h4>
+      <ul>${parts(item.desc[lang]).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="cta"><a class="btn btn-wine" href="${esc(D.orderUrl)}">${esc(t("order"))}</a></div></div>`;
+  if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
+  stopAuto();
 }
-function landed() {
-  busy = false; box.classList.remove("spinning"); $("#spin").disabled = false;
-  pickPizza(idxAt(rot));
-}
-wheel.addEventListener("transitionend", e => { if (e.target === wheel && busy) landed(); });
+$("#sheetClose").addEventListener("click", () => sheet.close());
+sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
+sheet.addEventListener("close", () => startAuto());
 
-function goTo(target, turns, ms) {
-  // rotate clockwise to put pizza `target` under the pointer
-  const want = norm(-target * STEP);
-  let end = rot + turns * 360 + norm(want - norm(rot));
-  if (end === rot) { pickPizza(target); return; }
-  busy = true; box.classList.toggle("spinning", turns > 0); $("#spin").disabled = true;
-  if (reduced) { setRot(end, 0); landed(); return; }
-  setRot(end, ms);
-}
-function spin() {
-  if (busy) return;
-  let target; do { target = Math.floor(Math.random() * N); } while (target === pizzaIdx);
-  goTo(target, 4 + Math.floor(Math.random() * 2), 4200);
-}
-$("#spin").addEventListener("click", spin);
+/* ---------- HERO : planches qui tournent ---------- */
+const stage = $("#stage"), ring = $("#ring"), topsBox = $("#tops");
+const N = D.pizzas.length, STEP = 360 / N, AUTO = 6000;
+let pos = 0, busy = false, timer = null, W = 0, R = 0;
+const cur = () => mod(pos, N);
 
-function pickPizza(i) {
-  pizzaIdx = i;
-  slots.forEach((s, k) => s.classList.toggle("win", k === i));
-  $$("#pizzaChips button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
-  renderPizzaCard(true);
+ring.innerHTML = D.pizzas.map((p, i) =>
+  `<div class="slot" data-i="${i}"><div class="board"></div><img src="img/pizza-${p.id}.webp" alt="${esc(p.name.en)}" draggable="false"></div>`).join("");
+const slots = $$(".slot", ring);
+
+const narrow = matchMedia("(max-width: 900px)");
+let SG = -1;
+function layout() {
+  W = stage.clientWidth; R = W * 0.98;
+  const s = W * 0.6;
+  // grand écran : planche coupée par le bord, pizzas suivantes en diagonale
+  // mobile : centre de la roue sous la pizza, les suivantes arrivent par les côtés
+  let base, cx = 0, cy = 0;
+  if (narrow.matches) { base = 270; SG = rtl() ? -1 : 1; cy = R; }
+  else { base = rtl() ? 0 : 180; SG = rtl() ? 1 : -1; cx = rtl() ? -R : R; }
+  ring.style.left = `calc(50% + ${cx}px)`;
+  ring.style.top = `calc(50% + ${cy}px)`;
+  slots.forEach((el, i) => {
+    const a = (base + SG * i * STEP) * Math.PI / 180;
+    el.style.setProperty("--s", s + "px");
+    el.style.transform = `translate(${R * Math.cos(a)}px,${R * Math.sin(a)}px)`;
+  });
+  ring.style.transition = "none";
+  ring.style.transform = `rotate(${-SG * pos * STEP}deg)`;
+  void ring.offsetWidth; ring.style.transition = "";
 }
-function renderPizzaCard(anim) {
-  const p = D.pizzas[pizzaIdx], c = $("#pizzaCard");
-  c.innerHTML = `<span class="label">${esc(t("tonight"))}</span>
-    <h3>${esc(p.name[lang])}</h3><span class="price">${money(p.price)}</span>
-    <ul class="tags">${p.desc[lang].split(" · ").map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    <a class="btn btn-red" href="${esc(D.orderUrl)}">${esc(t("order"))}</a>`;
-  if (anim) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
+const roLayout = new ResizeObserver(layout); roLayout.observe(stage);
+
+/* ingrédients */
+const VB = { basil: "0 0 100 60", cherry: "0 0 80 80", slice: "0 0 80 80", mozza: "0 0 80 70", garlic: "0 0 60 80", onion: "0 0 80 80", olive: "0 0 80 60", anchovy: "0 0 120 40", wedge: "0 0 100 80", cube: "0 0 70 70", mushroom: "0 0 90 80", truffle: "0 0 80 80" };
+const SPOTS = [ // x, y (% du stage), largeur %, rotation
+  [17, 22, 15, -25], [84, 14, 12, 30], [12, 70, 11, 10], [86, 80, 14, -40], [50, 5, 10, 60]];
+function showTops(p, first) {
+  $$(".top-i", topsBox).forEach(el => { el.classList.remove("enter", "idle"); el.classList.add("leave"); setTimeout(() => el.remove(), 460); });
+  p.tops.forEach((k, i) => {
+    let [x, y, w, r] = SPOTS[i];
+    if (rtl()) x = 100 - x;
+    const el = document.createElement("div");
+    el.className = "top-i enter";
+    el.style.cssText = `--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--fx:${(x - 50) * 9}px;--fy:${(y - 50) * 9}px;animation-delay:${first ? 200 + i * 90 : 380 + i * 90}ms`;
+    el.innerHTML = `<svg viewBox="${VB[k]}"><use href="#t-${k}"/></svg>`;
+    el.addEventListener("animationend", () => { if (el.classList.contains("enter")) { el.classList.remove("enter"); el.classList.add("idle"); } }, { once: true });
+    topsBox.appendChild(el);
+  });
 }
 
-/* drag / flick the wheel */
-let drag = null;
-const angleOf = e => { const r = wheel.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
-wheel.addEventListener("pointerdown", e => {
-  if (busy) return;
-  wheel.setPointerCapture(e.pointerId);
-  drag = { a: angleOf(e), r: rot, last: [{ t: e.timeStamp, r: rot }] };
-  setRot(rot, 0);
-});
-wheel.addEventListener("pointermove", e => {
-  if (!drag) return;
-  let d = angleOf(e) - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
-  drag.a = angleOf(e); setRot(rot + d, 0);
-  drag.last.push({ t: e.timeStamp, r: rot }); if (drag.last.length > 6) drag.last.shift();
-});
-const endDrag = e => {
-  if (!drag) return;
-  const L = drag.last, a = L[0], b = L[L.length - 1];
-  const v = (b.r - a.r) / Math.max(16, b.t - a.t); // deg per ms
-  drag = null;
-  if (Math.abs(v) > 0.45) {
-    const end = STEP * Math.round((rot + v * 1600) / STEP);
-    busy = true; box.classList.add("spinning"); $("#spin").disabled = true;
-    setRot(end, Math.min(4200, 1400 + Math.abs(v) * 1400));
-  } else {
-    const end = STEP * Math.round(rot / STEP);
-    if (end === rot) { pickPizza(idxAt(rot)); return; }
-    busy = true; setRot(end, 350, "ease-out");
-  }
-};
-wheel.addEventListener("pointerup", endDrag);
-wheel.addEventListener("pointercancel", endDrag);
-wheel.tabIndex = 0;
-wheel.setAttribute("role", "listbox");
-wheel.addEventListener("keydown", e => {
-  if (busy) return;
-  const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-  if (k) { e.preventDefault(); busy = true; setRot(rot - k * STEP, 400, "ease-out"); }
-  if (e.key === " " || e.key === "Enter") { e.preventDefault(); spin(); }
-});
-
-/* ---------- pasta machine ---------- */
-const crank = $("#crank"), plate = $("#pastaPlate"), noodles = $("#noodles");
-let pastaIdx = 0, crankRot = 0, making = false;
-noodles.innerHTML = Array.from({ length: 7 }, (_, i) => {
-  const x = 14 + i * 22; let d = `M${x} 0`;
-  for (let y = 20; y <= 160; y += 20) d += ` Q${x + (y / 20 % 2 ? 7 : -7)} ${y - 10} ${x} ${y}`;
-  return `<path d="${d}" style="animation-delay:${i * 40}ms"/>`;
-}).join("");
-const npaths = $$("path", noodles);
-npaths.forEach(p => { const l = Math.ceil(p.getTotalLength()); p.style.setProperty("--l", l); p.style.strokeDasharray = l; p.style.strokeDashoffset = l; });
-
-function makePasta(i, turnCrank) {
-  if (making && turnCrank) return;
-  making = true;
-  const p = D.pastas[i];
-  if (turnCrank) {
-    crankRot += 360;
-    crank.style.transform = `rotate(${crankRot}deg)`;
-    $("#rollerA").style.transform = `rotate(${crankRot}deg)`;
-    $("#rollerB").style.transform = `rotate(${-crankRot}deg)`;
-  }
-  npaths.forEach(n => { n.style.stroke = p.noodle; });
-  noodles.classList.remove("run"); void noodles.offsetWidth; noodles.classList.add("run");
+function heroText(anim) {
+  const p = D.pizzas[cur()];
+  const set = () => {
+    $("#pzName").textContent = p.name[lang];
+    $("#pzDesc").textContent = p.desc[lang];
+    $("#pzPrice").innerHTML = money(p.price);
+    $("#pzNum").textContent = cur() + 1;
+  };
+  const els = [$("#pzName"), $("#pzDesc"), $("#pzPrice")];
+  if (!anim || reduced) { set(); return; }
+  els.forEach(e => { e.classList.remove("swap-in"); e.classList.add("swap-out"); });
   setTimeout(() => {
-    pastaIdx = i;
-    plate.src = `img/pasta-${p.id}.webp`;
-    plate.classList.remove("in"); void plate.offsetWidth; plate.classList.add("in");
-    $$("#pastaChips button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
-    renderPastaCard(true);
-    making = false;
-  }, reduced ? 0 : 650);
+    set();
+    els.forEach((e, i) => { e.classList.remove("swap-out"); void e.offsetWidth; e.style.animationDelay = i * 70 + "ms"; e.classList.add("swap-in"); });
+  }, 340);
 }
-function renderPastaCard(anim) {
-  const p = D.pastas[pastaIdx], c = $("#pastaCard");
-  c.innerHTML = `<span class="label">${esc(t("navPasta"))}</span>
-    <h3>${esc(p.name[lang])}${p.hot ? `<span class="hot"><svg width="20" height="20"><use href="#chili"/></svg>${esc(t("hot"))}</span>` : ""}</h3>
-    <span class="price">${money(p.price)}</span><p>${esc(p.desc[lang])}</p>
-    <a class="btn btn-red" href="${esc(D.orderUrl)}">${esc(t("order"))}</a>`;
-  if (anim) { c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
-}
-$("#crankBtn").addEventListener("click", () => makePasta((pastaIdx + 1) % D.pastas.length, true));
 
-/* drag the crank handle itself */
-const svg = $("#mach");
-let cdrag = null;
-const svgAngle = e => {
-  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-  const q = pt.matrixTransform(svg.getScreenCTM().inverse());
-  return Math.atan2(q.y - 150, q.x - 305) * 180 / Math.PI;
-};
-crank.style.cursor = "grab";
-crank.addEventListener("pointerdown", e => {
-  e.preventDefault(); crank.setPointerCapture(e.pointerId);
-  cdrag = { a: svgAngle(e), acc: 0 }; crank.style.transition = "none";
-});
-crank.addEventListener("pointermove", e => {
-  if (!cdrag) return;
-  let d = svgAngle(e) - cdrag.a; if (d > 180) d -= 360; if (d < -180) d += 360;
-  cdrag.a += d; cdrag.acc += Math.abs(d); crankRot += d;
-  crank.style.transform = `rotate(${crankRot}deg)`;
-  $("#rollerA").style.transform = `rotate(${crankRot}deg)`;
-  $("#rollerB").style.transform = `rotate(${-crankRot}deg)`;
-  if (cdrag.acc > 300 && !making) { cdrag.acc = 0; makePasta((pastaIdx + 1) % D.pastas.length, false); }
-});
-const endCrank = () => { cdrag = null; crank.style.transition = ""; };
-crank.addEventListener("pointerup", endCrank);
-crank.addEventListener("pointercancel", endCrank);
-
-/* ---------- chips ---------- */
-function renderChips() {
-  $("#pizzaChips").innerHTML = D.pizzas.map((p, i) =>
-    `<button role="tab" aria-selected="${i === pizzaIdx}" data-i="${i}"><img src="img/pizza-${p.id}.webp" alt="">${esc(p.name[lang])}</button>`).join("");
-  $("#pastaChips").innerHTML = D.pastas.map((p, i) =>
-    `<button role="tab" aria-selected="${i === pastaIdx}" data-i="${i}"><img src="img/pasta-${p.id}.webp" alt="">${esc(p.name[lang])}</button>`).join("");
+function go(dir) {
+  if (busy) return;
+  busy = true; pos += dir;
+  ring.style.transform = `rotate(${-SG * pos * STEP}deg)`;
+  heroText(true); showTops(D.pizzas[cur()], false); restartBar();
+  setTimeout(() => { busy = false; }, reduced ? 0 : 1100);
 }
-$("#pizzaChips").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b || busy) return;
-  goTo(+b.dataset.i, 0, 900);
-});
-$("#pastaChips").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b || making) return;
-  makePasta(+b.dataset.i, true);
+$("#next").addEventListener("click", () => { go(1); startAuto(); });
+$("#prev").addEventListener("click", () => { go(-1); startAuto(); });
+$("#pzDetails").addEventListener("click", () => openSheet(D.pizzas[cur()], `img/pizza-${D.pizzas[cur()].id}.webp`, true));
+ring.addEventListener("click", e => {
+  const s = e.target.closest(".slot"); if (!s) return;
+  const i = +s.dataset.i;
+  if (i === cur()) openSheet(D.pizzas[i], `img/pizza-${D.pizzas[i].id}.webp`, true);
+  else { let d = mod(i - cur(), N); if (d > N / 2) d -= N; go(d > 0 ? 1 : -1); startAuto(); }
 });
 
-/* ---------- menu grid ---------- */
+/* glisser au doigt */
+let sx = null;
+stage.addEventListener("pointerdown", e => { sx = e.clientX; });
+stage.addEventListener("pointerup", e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) { go((dx < 0) !== rtl() ? 1 : -1); startAuto(); }
+});
+document.addEventListener("keydown", e => {
+  if (sheet.open || !/Arrow(Left|Right)/.test(e.key) || e.target.closest("input,textarea")) return;
+  const r = $(".hero").getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  const fwd = (e.key === "ArrowRight") !== rtl();
+  go(fwd ? 1 : -1); startAuto();
+});
+
+/* lecture automatique */
+const bar = $("#bar");
+function restartBar() { bar.classList.remove("run"); void bar.offsetWidth; if (timer) bar.classList.add("run"); }
+function startAuto() {
+  stopAuto(); if (reduced || (sheet.open)) return;
+  bar.style.setProperty("--dur", AUTO + "ms");
+  timer = setInterval(() => go(1), AUTO); restartBar();
+}
+function stopAuto() { clearInterval(timer); timer = null; bar.classList.remove("run"); }
+const hero = $(".hero");
+hero.addEventListener("mouseenter", stopAuto);
+hero.addEventListener("mouseleave", startAuto);
+document.addEventListener("visibilitychange", () => document.hidden ? stopAuto() : startAuto());
+
+/* ---------- carte des pizzas ---------- */
+function renderPizzaRows() {
+  $("#pizzaRows").innerHTML = D.pizzas.map((p, i) =>
+    `<li><button type="button" data-i="${i}"><img src="img/pizza-${p.id}.webp" alt="" loading="lazy"><span><b>${esc(p.name[lang])}</b><small>${esc(p.desc[lang])}</small></span><span class="p">${money(p.price)}</span></button></li>`).join("");
+}
+$("#pizzaRows").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const p = D.pizzas[+b.dataset.i]; openSheet(p, `img/pizza-${p.id}.webp`, true);
+});
+
+/* ---------- pâtes ---------- */
+let pastaIdx = 0, plating = false;
+const plate = $("#pastaPlate");
+function renderPastaRows() {
+  $("#pastaRows").innerHTML = D.pastas.map((p, i) =>
+    `<li><button type="button" role="option" aria-selected="${i === pastaIdx}" data-i="${i}"><img src="img/pasta-${p.id}.webp" alt="" loading="lazy"><span><b>${esc(p.name[lang])}${p.hot ? `<span class="hot">${esc(t("hot"))}</span>` : ""}</b><small>${esc(p.desc[lang])}</small></span><span class="p">${money(p.price)}</span></button></li>`).join("");
+  pastaCaption();
+}
+function pastaCaption() {
+  const p = D.pastas[pastaIdx];
+  $("#paName").textContent = p.name[lang]; $("#paPrice").innerHTML = money(p.price);
+  plate.alt = p.name[lang];
+}
+function serve(i) {
+  if (plating || i === pastaIdx) return;
+  plating = true; pastaIdx = i;
+  $$("#pastaRows button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+  plate.classList.remove("in"); plate.classList.add("out");
+  setTimeout(() => {
+    plate.src = `img/pasta-${D.pastas[i].id}.webp`; pastaCaption();
+    plate.classList.remove("out"); void plate.offsetWidth; plate.classList.add("in");
+    plating = false;
+  }, reduced ? 0 : 380);
+}
+$("#pastaRows").addEventListener("click", e => { const b = e.target.closest("button"); if (b) serve(+b.dataset.i); });
+plate.addEventListener("click", () => openSheet(D.pastas[pastaIdx], plate.src, true));
+plate.style.cursor = "pointer";
+
+/* ---------- entrées / salades / desserts ---------- */
 let group = "starters";
 function renderDishes(anim) {
   $$("#menuTabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.g === group));
-  $("#dishGrid").innerHTML = D.dishes.filter(d => d.group === group).map((d, i) =>
-    `<article class="dish${anim ? " in" : ""}" style="animation-delay:${i * 60}ms">
-      <img src="img/dish-${d.id}.webp" alt="${esc(d.name[lang])}" loading="lazy" width="600" height="600">
-      <span class="tagp">${money(d.price)}</span>
-      <div><h3>${esc(d.name[lang])}</h3><p>${esc(d.desc[lang])}</p></div></article>`).join("");
+  $("#dishGrid").innerHTML = D.dishes.map((d, i) => [d, i]).filter(([d]) => d.group === group).map(([d, i], k) =>
+    `<button type="button" class="dish${anim ? " in" : ""}" data-i="${i}" style="animation-delay:${k * 60}ms">
+      <div class="ph"><img src="img/dish-${d.id}.webp" alt="" loading="lazy" width="600" height="600"></div>
+      <div class="tx"><h3>${esc(d.name[lang])}</h3><span class="p">${money(d.price)}</span><p>${esc(d.desc[lang])}</p></div></button>`).join("");
 }
-$("#menuTabs").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  group = b.dataset.g; renderDishes(true);
+$("#menuTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { group = b.dataset.g; renderDishes(true); } });
+$("#dishGrid").addEventListener("click", e => {
+  const b = e.target.closest(".dish"); if (!b) return;
+  const d = D.dishes[+b.dataset.i]; openSheet(d, `img/dish-${d.id}.webp`, false);
 });
 
-/* ---------- drinks ---------- */
+/* ---------- boissons ---------- */
 function renderDrinks() {
   $("#wineRows").innerHTML = D.wines.map(([n, g, b]) =>
     `<tr><td>${esc(n)}</td><td>${money(g)}</td><td>${b ? money(b) : "–"}</td></tr>`).join("");
@@ -221,10 +213,10 @@ function renderDrinks() {
   $("#softList").innerHTML = li(D.soft);
 }
 
-/* ---------- hours (heure d'Israël) ---------- */
+/* ---------- horaires (heure d'Israël) ---------- */
 function nowInIsrael() {
-  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
-  const g = k => parts.find(p => p.type === k).value;
+  const ps = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const g = k => ps.find(p => p.type === k).value;
   return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(g("weekday")), time: g("hour") + ":" + g("minute") };
 }
 function renderHours() {
@@ -235,25 +227,24 @@ function renderHours() {
   const open = a && now.time >= a && now.time < b;
   const n = $("#todayNote");
   n.textContent = open ? t("openNow") + b : t("closedNow");
-  n.style.setProperty("--c", open ? "#1F8A4C" : "#B3241A");
+  n.style.setProperty("--c", open ? "#9AA85A" : "#B3263A");
 }
 
-/* ---------- language ---------- */
-function applyLang(l) {
+/* ---------- langue ---------- */
+function applyLang(l, first) {
   lang = l;
   try { localStorage.setItem("altito-lang", l); } catch (e) {}
   document.documentElement.lang = l;
-  document.documentElement.dir = l === "he" ? "rtl" : "ltr";
+  document.documentElement.dir = rtl() ? "rtl" : "ltr";
   $$("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  const words = t("marquee");
-  $("#marquee").innerHTML = [...words, ...words, ...words, ...words].map(w => `<span>${esc(w)}</span>`).join("");
-  wheel.setAttribute("aria-label", t("pizzaTitle"));
-  renderChips(); renderPizzaCard(false); renderPastaCard(false); renderDishes(false); renderDrinks(); renderHours();
+  $("#pzTotal").textContent = N;
+  layout(); heroText(false); showTops(D.pizzas[cur()], true);
+  renderPizzaRows(); renderPastaRows(); renderDishes(false); renderDrinks(); renderHours();
 }
-$(".langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) applyLang(b.dataset.lang); });
+$(".langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b && b.dataset.lang !== lang) applyLang(b.dataset.lang); });
 
-applyLang(lang);
-pickPizza(0);
+applyLang(lang, true);
+startAuto();
 setInterval(renderHours, 60000);
 }

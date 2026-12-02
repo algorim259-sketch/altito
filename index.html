@@ -4,137 +4,104 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Altito Pizza Pasta Vino</title>
-<meta name="description" content="ALTITO — pizzeria napolitaine, pâtes fraîches et vins italiens, casher, Tours Azrieli, Tel Aviv.">
+<meta name="description" content="ALTITO — pizzeria napolitaine, pâtes et vins italiens, casher, Tours Azrieli, Tel Aviv.">
+<meta name="theme-color" content="#13100E">
 <link rel="icon" href="img/logo-sign.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Rubik:wght@400;500;700&family=Secular+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="#home" aria-label="ALTITO">
-    <img src="img/logo-sign.png" alt="" width="44" height="44"><span>ALTITO</span>
-  </a>
+<header class="top" id="top">
+  <a class="brand" href="#home" aria-label="ALTITO"><img src="img/logo-sign.png" alt="" width="36" height="36"><span>ALTITO</span></a>
   <nav class="nav" aria-label="Menu">
-    <a href="#pizzas" data-t="navPizza"></a>
+    <a href="#pizza-menu" data-t="navPizza"></a>
     <a href="#pastas" data-t="navPasta"></a>
     <a href="#menu" data-t="navMenu"></a>
     <a href="#drinks" data-t="navDrinks"></a>
     <a href="#visit" data-t="navVisit"></a>
   </nav>
   <div class="langs" role="group" aria-label="Language">
-    <button data-lang="he" lang="he">עב</button><button data-lang="en" lang="en">EN</button><button data-lang="fr" lang="fr">FR</button>
+    <button type="button" data-lang="he" lang="he">עב</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fr" lang="fr">FR</button>
   </div>
-  <a class="btn btn-order js-order" href="#" data-t="order"></a>
+  <a class="btn btn-wine js-order" href="#" data-t="order"></a>
 </header>
 
 <main>
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="hero-text">
-    <p class="kosher"><span class="dot"></span><span data-t="kosher"></span></p>
-    <h1 data-t="heroTitle"></h1>
-    <p class="lead" data-t="heroLead"></p>
-    <div class="cta">
-      <a class="btn btn-yellow" href="#pizzas" data-t="heroSpin"></a>
-      <a class="btn btn-ghost js-order" href="#" data-t="order"></a>
+<!-- HERO : carrousel de pizzas sur planches qui tournent -->
+<section class="hero" id="home" aria-roledescription="carousel">
+  <div class="hero-copy">
+    <p class="kicker" data-t="kicker"></p>
+    <div class="name-wrap"><h1 id="pzName"></h1></div>
+    <p class="pz-desc" id="pzDesc"></p>
+    <div class="pz-meta">
+      <span class="price-big" id="pzPrice"></span>
+      <button class="btn btn-wine" type="button" id="pzDetails" data-t="details"></button>
+      <a class="btn btn-line js-order" href="#" data-t="order"></a>
+    </div>
+    <div class="pager">
+      <button class="arrow" type="button" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="count"><b id="pzNum">1</b> / <span id="pzTotal">6</span></span>
+      <button class="arrow" type="button" id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="progress"><i id="bar"></i></span>
     </div>
   </div>
-  <div class="hero-pic" aria-hidden="true">
-    <div class="plate-ring"></div>
-    <img class="hero-pizza" src="img/pizza-basilico.webp" alt="">
-    <img class="hero-side s1" src="img/pasta-arrabbiata.webp" alt="">
-    <img class="hero-side s2" src="img/pizza-tartufo.webp" alt="">
-    <svg class="leaf l1" viewBox="0 0 60 30"><use href="#leaf"/></svg>
-    <svg class="leaf l2" viewBox="0 0 60 30"><use href="#leaf"/></svg>
-    <svg class="leaf l3" viewBox="0 0 60 30"><use href="#leaf"/></svg>
-    <svg class="tom t1" viewBox="0 0 40 40"><use href="#tomato"/></svg>
-    <svg class="tom t2" viewBox="0 0 40 40"><use href="#tomato"/></svg>
-    <div class="sticker"><b dir="ltr">48–72h</b><span data-t="dough"></span></div>
+  <div class="stage" id="stage">
+    <div class="glow"></div>
+    <div class="ring" id="ring"></div>
+    <div class="tops" id="tops" aria-hidden="true"></div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+<div class="facts">
+  <span data-t="f1"></span><span data-t="f2"></span><span data-t="f3"></span><span data-t="f4"></span>
+</div>
 
-<!-- PIZZA ROULETTE -->
-<section class="band pizzas" id="pizzas">
-  <div class="sec-head">
-    <h2 data-t="pizzaTitle"></h2>
-    <p data-t="pizzaLead"></p>
+<!-- CARTE DES PIZZAS -->
+<section class="band pizza-menu" id="pizza-menu">
+  <figure class="pm-photo"><img src="img/photo-tartufo.webp" alt="" width="900" height="1200" loading="lazy"></figure>
+  <div class="pm-list">
+    <h2 data-t="pizzaMenu"></h2>
+    <p class="lead" data-t="pizzaMenuLead"></p>
+    <ul class="rows" id="pizzaRows"></ul>
+    <p class="note" data-t="extras"></p>
   </div>
-  <div class="roulette">
-    <div class="wheel-box" dir="ltr">
-      <div class="pointer" aria-hidden="true"></div>
-      <div class="wheel" id="wheel"></div>
-      <button class="hub" id="spin" type="button"><span data-t="spin"></span></button>
-      <div class="bulbs" id="bulbs" aria-hidden="true"></div>
-    </div>
-    <article class="card pick" id="pizzaCard" aria-live="polite"></article>
-  </div>
-  <div class="chips" id="pizzaChips" role="tablist"></div>
 </section>
 
-<!-- PASTA MACHINE -->
+<!-- PÂTES -->
 <section class="band pastas" id="pastas">
-  <div class="sec-head">
+  <div class="pa-list">
     <h2 data-t="pastaTitle"></h2>
-    <p data-t="pastaLead"></p>
+    <p class="lead" data-t="pastaLead"></p>
+    <ul class="rows" id="pastaRows" role="listbox"></ul>
   </div>
-  <div class="machine-wrap">
-    <div class="machine" dir="ltr">
-      <svg viewBox="0 0 420 300" class="mach" id="mach" aria-hidden="true">
-        <defs>
-          <linearGradient id="steel" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".55" stop-color="#c9ccd0"/><stop offset="1" stop-color="#8f949b"/></linearGradient>
-          <linearGradient id="steelS" x1="0" x2="1"><stop offset="0" stop-color="#a7acb3"/><stop offset="1" stop-color="#e9eaec"/></linearGradient>
-        </defs>
-        <ellipse cx="200" cy="286" rx="150" ry="10" fill="#000" opacity=".15"/>
-        <rect x="70" y="236" width="260" height="44" rx="10" fill="#E63B2E"/>
-        <rect x="70" y="236" width="260" height="10" rx="5" fill="#ff6a55"/>
-        <rect x="95" y="40" width="210" height="200" rx="26" fill="url(#steel)" stroke="#6d727a" stroke-width="3"/>
-        <rect x="112" y="58" width="176" height="18" rx="9" fill="#5e636a"/>
-        <rect x="120" y="62" width="160" height="10" rx="5" fill="#2b2e33"/>
-        <circle cx="150" cy="150" r="34" fill="url(#steelS)" stroke="#6d727a" stroke-width="3"/>
-        <circle cx="250" cy="150" r="34" fill="url(#steelS)" stroke="#6d727a" stroke-width="3"/>
-        <g id="rollerA"><path d="M150 120v60M120 150h60" stroke="#8f949b" stroke-width="4"/></g>
-        <g id="rollerB"><path d="M250 120v60M220 150h60" stroke="#8f949b" stroke-width="4"/></g>
-        <rect x="128" y="212" width="144" height="14" rx="7" fill="#2b2e33"/>
-        <text x="200" y="110" text-anchor="middle" class="mach-label">ALTITO</text>
-        <g id="crank">
-          <rect x="300" y="142" width="80" height="16" rx="8" fill="#6d727a"/>
-          <circle cx="305" cy="150" r="16" fill="#4a4e55"/>
-          <rect x="366" y="112" width="26" height="46" rx="13" fill="#E63B2E" stroke="#a2231a" stroke-width="3"/>
-        </g>
-      </svg>
-      <svg class="noodles" id="noodles" viewBox="0 0 160 160" aria-hidden="true"></svg>
-      <div class="plate-spot"><img id="pastaPlate" src="img/pasta-pomodoro.webp" alt=""></div>
-    </div>
-    <div class="pasta-side">
-      <article class="card pick" id="pastaCard" aria-live="polite"></article>
-      <button class="btn btn-red crank-btn" id="crankBtn" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="crank"></span></button>
-    </div>
+  <div class="pa-stage">
+    <svg class="steam" viewBox="0 0 200 160" aria-hidden="true">
+      <path d="M60 150c-14-24 14-38 0-62s14-38 0-62"/><path d="M100 150c-14-24 14-38 0-62s14-38 0-62"/><path d="M140 150c-14-24 14-38 0-62s14-38 0-62"/>
+    </svg>
+    <img id="pastaPlate" class="plate" src="img/pasta-pomodoro.webp" alt="">
+    <div class="pa-caption"><b id="paName"></b><span id="paPrice"></span></div>
   </div>
-  <div class="chips" id="pastaChips" role="tablist"></div>
 </section>
 
-<!-- MENU -->
+<!-- ENTRÉES / SALADES / DESSERTS -->
 <section class="band menu" id="menu">
   <div class="sec-head">
     <h2 data-t="menuTitle"></h2>
-    <p data-t="menuLead"></p>
-  </div>
-  <div class="tabs" role="tablist" id="menuTabs">
-    <button role="tab" data-g="starters" data-t="starters"></button>
-    <button role="tab" data-g="salads" data-t="salads"></button>
-    <button role="tab" data-g="desserts" data-t="desserts"></button>
+    <div class="tabs" role="tablist" id="menuTabs">
+      <button type="button" role="tab" data-g="starters" data-t="starters"></button>
+      <button type="button" role="tab" data-g="salads" data-t="salads"></button>
+      <button type="button" role="tab" data-g="desserts" data-t="desserts"></button>
+    </div>
   </div>
   <div class="grid" id="dishGrid"></div>
 </section>
 
-<!-- DRINKS -->
+<!-- BOISSONS -->
 <section class="band drinks" id="drinks">
-  <div class="sec-head"><h2 data-t="drinksTitle"></h2><p data-t="drinksLead"></p></div>
+  <div class="sec-head"><h2 data-t="drinksTitle"></h2><p class="lead" data-t="drinksLead"></p></div>
   <div class="drink-cols">
     <div class="drink-box wine">
       <h3 data-t="wines"></h3>
@@ -145,46 +112,72 @@
   </div>
 </section>
 
-<!-- VISIT -->
+<!-- INFOS -->
 <section class="band visit" id="visit">
-  <div class="visit-grid">
-    <div>
-      <h2 data-t="visitTitle"></h2>
-      <p class="lead" data-t="about"></p>
-      <p class="addr"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--yellow)"/></svg><span data-t="address"></span></p>
-      <p class="addr"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" fill="currentColor"/></svg><a class="js-tel" href="#"></a></p>
-      <p class="note" data-t="pickup"></p>
-      <div class="cta">
-        <a class="btn btn-red js-maps" href="#" data-t="directions"></a>
-        <a class="btn btn-ghost-dark js-order" href="#" data-t="order"></a>
-      </div>
+  <figure class="v-photo"><img src="img/photo-focaccia.webp" alt="" width="900" height="1200" loading="lazy"></figure>
+  <div class="v-info">
+    <h2 data-t="visitTitle"></h2>
+    <p class="lead" data-t="about"></p>
+    <dl class="facts-list">
+      <dt data-t="addressL"></dt><dd data-t="address"></dd>
+      <dt data-t="phoneL"></dt><dd><a class="js-tel" href="#"></a></dd>
+      <dt data-t="serviceL"></dt><dd data-t="pickup"></dd>
+    </dl>
+    <div class="cta">
+      <a class="btn btn-wine js-order" href="#" data-t="order"></a>
+      <a class="btn btn-line js-maps" href="#" data-t="directions"></a>
     </div>
-    <div class="hours card">
-      <h3 data-t="hoursTitle"></h3>
-      <ul id="hoursList"></ul>
-      <p class="today" id="todayNote"></p>
-    </div>
+  </div>
+  <div class="hours">
+    <h3 data-t="hoursTitle"></h3>
+    <ul id="hoursList"></ul>
+    <p class="today" id="todayNote"></p>
   </div>
 </section>
 </main>
 
 <footer class="foot">
   <div class="foot-in">
-    <img src="img/logo-tag.png" alt="ALTITO" class="foot-logo" width="160" height="160">
-    <div class="foot-links">
+    <img src="img/logo-sign.png" alt="ALTITO" class="foot-logo" width="56" height="56">
+    <nav class="foot-links">
       <a class="js-insta" href="#">Instagram @altito.tlv</a>
       <a class="js-ios" href="#">App Store</a>
       <a class="js-android" href="#">Google Play</a>
       <a class="js-review" href="#" data-t="review"></a>
-    </div>
+    </nav>
     <p class="small" data-t="footNote"></p>
   </div>
 </footer>
 
+<!-- Fiche détaillée -->
+<dialog class="sheet" id="sheet">
+  <button class="close" type="button" id="sheetClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="sheet-in" id="sheetBody"></div>
+</dialog>
+
+<!-- Ingrédients dessinés -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="leaf" viewBox="0 0 60 30"><path d="M2 15C14 0 40-2 58 15 40 32 14 30 2 15z" fill="#2E9B4F"/><path d="M4 15h50" stroke="#1d6b36" stroke-width="2"/></symbol>
-  <symbol id="tomato" viewBox="0 0 40 40"><circle cx="20" cy="22" r="16" fill="#E63B2E"/><circle cx="14" cy="17" r="4" fill="#ff8a7a"/><path d="M20 8l3-5M20 8l-6-3M20 8l6 1M20 8l-3 5" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="chili" viewBox="0 0 24 24"><path d="M6 20c8 0 13-6 14-12l-3-1c-1 5-5 9-11 10z" fill="#E63B2E"/><path d="M19 7c0-2 1-3 3-4" stroke="#1F8A4C" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol>
+  <defs>
+    <radialGradient id="gTom" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff7a63"/><stop offset=".55" stop-color="#d9261c"/><stop offset="1" stop-color="#8e120d"/></radialGradient>
+    <linearGradient id="gLeaf" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#5fb548"/><stop offset="1" stop-color="#1f6b2a"/></linearGradient>
+    <radialGradient id="gMoz" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#e6dcc6"/></radialGradient>
+    <radialGradient id="gOlive" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5a4a52"/><stop offset="1" stop-color="#140d12"/></radialGradient>
+    <linearGradient id="gCheese" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e3a92b"/></linearGradient>
+    <radialGradient id="gTruf" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#5a4434"/><stop offset="1" stop-color="#1b120c"/></radialGradient>
+    <linearGradient id="gFish" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9c3bb"/><stop offset=".5" stop-color="#8a6f5a"/><stop offset="1" stop-color="#4e3626"/></linearGradient>
+  </defs>
+  <symbol id="t-basil" viewBox="0 0 100 60"><path d="M4 30C22 4 66 -2 96 30 66 62 22 56 4 30z" fill="url(#gLeaf)"/><path d="M8 30h80M30 30l12-12M50 30l12-12M30 30l12 12M50 30l12 12" stroke="#1a5222" stroke-width="2" fill="none" opacity=".7"/></symbol>
+  <symbol id="t-cherry" viewBox="0 0 80 80"><circle cx="40" cy="44" r="32" fill="url(#gTom)"/><ellipse cx="30" cy="32" rx="8" ry="5" fill="#fff" opacity=".35"/><path d="M40 14l6-10M40 14l-12-4M40 14l13 1M40 14l-6 10M40 14l10 9" stroke="#2f7a2a" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="t-slice" viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#c8211a"/><circle cx="40" cy="40" r="29" fill="#e8463a"/><g fill="#f7c95a"><ellipse cx="40" cy="22" rx="5" ry="8"/><ellipse cx="58" cy="40" rx="8" ry="5"/><ellipse cx="40" cy="58" rx="5" ry="8"/><ellipse cx="22" cy="40" rx="8" ry="5"/></g><circle cx="40" cy="40" r="7" fill="#f08a7f"/></symbol>
+  <symbol id="t-mozza" viewBox="0 0 80 70"><path d="M10 36c0-18 16-30 32-28s30 12 28 30-18 28-34 26S10 54 10 36z" fill="url(#gMoz)"/></symbol>
+  <symbol id="t-garlic" viewBox="0 0 60 80"><path d="M30 4c10 16 26 30 26 50 0 14-12 22-26 22S4 68 4 54C4 34 20 20 30 4z" fill="#f4ead6"/><path d="M30 10c-4 20-6 40 0 62" stroke="#d9c7a3" stroke-width="3" fill="none"/></symbol>
+  <symbol id="t-onion" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#8c2b5c" stroke-width="9"/><circle cx="40" cy="40" r="32" fill="none" stroke="#e7b9d1" stroke-width="3"/></symbol>
+  <symbol id="t-olive" viewBox="0 0 80 60"><ellipse cx="40" cy="30" rx="34" ry="24" fill="url(#gOlive)"/><ellipse cx="40" cy="30" rx="10" ry="7" fill="#0a0609"/><ellipse cx="26" cy="20" rx="8" ry="4" fill="#fff" opacity=".25"/></symbol>
+  <symbol id="t-anchovy" viewBox="0 0 120 40"><path d="M4 20C24 4 80 2 104 16l12-10v28l-12-10C80 38 24 36 4 20z" fill="url(#gFish)"/><path d="M14 20h86" stroke="#3a2618" stroke-width="2" opacity=".5"/></symbol>
+  <symbol id="t-wedge" viewBox="0 0 100 80"><path d="M6 70L94 70 94 30z" fill="url(#gCheese)"/><path d="M6 70L94 30" stroke="#fff3c4" stroke-width="3"/><circle cx="70" cy="56" r="6" fill="#d69b20"/><circle cx="50" cy="62" r="4" fill="#d69b20"/><circle cx="84" cy="46" r="4" fill="#d69b20"/></symbol>
+  <symbol id="t-cube" viewBox="0 0 70 70"><path d="M10 22l26-12 26 12v28L36 62 10 50z" fill="#f3e6c4"/><path d="M10 22l26 12 26-12M36 34v28" stroke="#d8c596" stroke-width="3" fill="none"/></symbol>
+  <symbol id="t-mushroom" viewBox="0 0 90 80"><path d="M38 44h16l4 30H34z" fill="#efe3cf"/><path d="M6 46C6 18 26 6 46 6s40 12 40 40c-10 4-70 4-80 0z" fill="#7a5233"/><path d="M14 44c10 3 54 3 64 0" stroke="#c9a77f" stroke-width="3" fill="none"/><ellipse cx="34" cy="20" rx="10" ry="5" fill="#a77a52"/></symbol>
+  <symbol id="t-truffle" viewBox="0 0 80 80"><path d="M40 6c10 2 14 8 22 8s14 12 12 22 4 16-2 24-16 10-26 14-18-2-26-6-14-12-14-22 2-14 6-22S30 4 40 6z" fill="url(#gTruf)"/><g fill="#7b604c" opacity=".55"><circle cx="30" cy="26" r="3"/><circle cx="48" cy="34" r="2.5"/><circle cx="36" cy="50" r="3"/><circle cx="56" cy="54" r="2"/><circle cx="24" cy="44" r="2"/></g></symbol>
 </svg>
 
 <script src="data.js"></script>
