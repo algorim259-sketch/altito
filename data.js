@@ -1,6 +1,7 @@
 /* ALTITO — contenu du site (menu + textes en 3 langues).
    Prix en shekels. Source : menu BringIt (déc. 2026), descriptions nettoyées. */
 window.ALTITO = {
+  showTops: false,                              // ingrédients autour des pizzas : true pour les afficher
   orderUrl: "https://altito.co.il/",            // lien de commande BringIt (à mettre à jour si le site prend le domaine)
   phone: "055-773-8980",
   phoneIntl: "+972557738980",
@@ -117,15 +118,15 @@ window.ALTITO = {
       desc: { he: "מוס שוקולד בצנצנת", en: "Chocolate mousse in a jar", fr: "Mousse au chocolat en bocal" } }
   ],
 
-  wines: [
-    ["Cantina Giulano Sweet V Rosé", 32, 119],
-    ["Cantina Giulano Rosato", 39, 149],
-    ["Terra di Seta Toscana Red", 39, 129],
-    ["Psagot Cabernet Sauvignon", 49, 199],
-    ["Château de Parsac Saint-Émilion", 49, 199],
-    ["Petit Chablis", 54, null],
-    ["Terra di Seta Chianti Classico Riserva", 59, 249],
-    ["Champagne Bonnet-Ponson", 129, 499]
+  wines: [ // [nom, verre, bouteille, image, type]
+    ["Cantina Giulano Sweet V Rosé", 32, 119, "sweet-rose", "rose"],
+    ["Cantina Giulano Rosato", 39, 149, "rosato", "rose"],
+    ["Terra di Seta Toscana Red", 39, 129, "toscana", "red"],
+    ["Psagot Cabernet Sauvignon", 49, 199, "psagot", "red"],
+    ["Château de Parsac Saint-Émilion", 49, 199, "parsac", "red"],
+    ["Petit Chablis", 54, null, "chablis", "white"],
+    ["Terra di Seta Chianti Classico Riserva", 59, 249, "chianti", "red"],
+    ["Champagne Bonnet-Ponson", 129, 499, "champagne", "bubbly"]
   ],
   coffee: [
     [{ he: "אספרסו", en: "Espresso", fr: "Espresso" }, 10],
@@ -138,12 +139,18 @@ window.ALTITO = {
     [{ he: "אמריקנו קר", en: "Iced americano", fr: "Americano glacé" }, 18],
     [{ he: "קפה קר", en: "Iced coffee", fr: "Café glacé" }, 19]
   ],
-  soft: [
-    [{ he: "מים / נורדיק סודה", en: "Water / Nordic soda", fr: "Eau / soda Nordic" }, 10],
-    [{ he: "קוקה קולה, זירו, ספרייט, פאנטה", en: "Coca-Cola, Zero, Sprite, Fanta", fr: "Coca-Cola, Zero, Sprite, Fanta" }, 12],
-    [{ he: "XL", en: "XL energy", fr: "XL energy" }, 12],
-    [{ he: "פיוז טי / מים בטעמים", en: "Fuze Tea / flavoured water", fr: "Fuze Tea / eau aromatisée" }, 13],
-    [{ he: "בירה קרלסברג 330 מ״ל", en: "Carlsberg beer 330 ml", fr: "Bière Carlsberg 33 cl" }, 22]
+  soft: [ // [nom, prix, image]
+    [{ he: "קוקה קולה", en: "Coca-Cola", fr: "Coca-Cola" }, 12, "coke"],
+    [{ he: "קוקה קולה זירו", en: "Coke Zero", fr: "Coca-Cola Zero" }, 12, "coke-zero"],
+    [{ he: "ספרייט", en: "Sprite", fr: "Sprite" }, 12, "sprite"],
+    [{ he: "ספרייט זירו", en: "Sprite Zero", fr: "Sprite Zero" }, 12, "sprite-zero"],
+    [{ he: "פאנטה", en: "Fanta", fr: "Fanta" }, 12, "fanta"],
+    [{ he: "פיוז טי 500 מ״ל", en: "Fuze Tea 500 ml", fr: "Fuze Tea 50 cl" }, 13, "fuzetea"],
+    [{ he: "XL", en: "XL energy", fr: "XL energy" }, 12, "xl"],
+    [{ he: "נורדיק סודה", en: "Nordic soda", fr: "Soda Nordic" }, 10, "nordic"],
+    [{ he: "מים נביעות", en: "Neviot water", fr: "Eau Neviot" }, 10, "water"],
+    [{ he: "מים בטעם ענבים", en: "Grape flavoured water", fr: "Eau aromatisée raisin" }, 13, "water-grape"],
+    [{ he: "בירה קרלסברג 330 מ״ל", en: "Carlsberg beer 330 ml", fr: "Bière Carlsberg 33 cl" }, 22, "carlsberg"]
   ],
   hours: [ // 0 = dimanche
     [0, "11:30", "23:00"], [1, "11:30", "23:00"], [2, "11:30", "23:00"],

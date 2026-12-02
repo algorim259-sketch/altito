@@ -101,14 +101,21 @@
 
 <!-- BOISSONS -->
 <section class="band drinks" id="drinks">
-  <div class="sec-head"><h2 data-t="drinksTitle"></h2><p class="lead" data-t="drinksLead"></p></div>
-  <div class="drink-cols">
-    <div class="drink-box wine">
-      <h3 data-t="wines"></h3>
-      <div class="scroll"><table class="wine-t"><thead><tr><th data-t="wineName"></th><th data-t="glass"></th><th data-t="bottle"></th></tr></thead><tbody id="wineRows"></tbody></table></div>
+  <div class="sec-head">
+    <h2 data-t="drinksTitle"></h2>
+    <div class="scroll-btns">
+      <button class="arrow" type="button" id="winePrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="arrow" type="button" id="wineNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
-    <div class="drink-box"><h3 data-t="coffee"></h3><ul class="list" id="coffeeList"></ul></div>
-    <div class="drink-box"><h3 data-t="soft"></h3><ul class="list" id="softList"></ul></div>
+    <p class="lead" data-t="drinksLead"></p>
+  </div>
+  <div class="wine-rail" id="wineRail" tabindex="0"></div>
+  <div class="drink-split">
+    <div class="drink-box">
+      <h3 data-t="soft"></h3>
+      <div class="soft-grid" id="softGrid"></div>
+    </div>
+    <div class="drink-box coffee"><h3 data-t="coffee"></h3><ul class="list" id="coffeeList"></ul></div>
   </div>
 </section>
 

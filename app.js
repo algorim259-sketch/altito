@@ -82,6 +82,7 @@ const roLayout = new ResizeObserver(layout); roLayout.observe(stage);
 const SPOTS = [ // x, y (% du stage), largeur %, rotation
   [14, 20, 19, -25], [86, 14, 15, 30], [10, 74, 14, 10], [86, 82, 17, -40], [52, 4, 12, 60]];
 function showTops(p, first) {
+  if (D.showTops === false) { topsBox.innerHTML = ""; return; }
   $$(".top-i", topsBox).forEach(el => { el.classList.remove("enter", "idle"); el.classList.add("leave"); setTimeout(() => el.remove(), 460); });
   p.tops.forEach((k, i) => {
     let [x, y, w, r] = SPOTS[i];
@@ -213,13 +214,21 @@ $("#dishGrid").addEventListener("click", e => {
 });
 
 /* ---------- boissons ---------- */
+const WTYPE = { red: { he: "אדום", en: "Red", fr: "Rouge" }, white: { he: "לבן", en: "White", fr: "Blanc" }, rose: { he: "רוזה", en: "Rosé", fr: "Rosé" }, bubbly: { he: "מבעבע", en: "Sparkling", fr: "Effervescent" } };
 function renderDrinks() {
-  $("#wineRows").innerHTML = D.wines.map(([n, g, b]) =>
-    `<tr><td>${esc(n)}</td><td>${money(g)}</td><td>${b ? money(b) : "–"}</td></tr>`).join("");
-  const li = arr => arr.map(([n, p]) => `<li><span>${esc(n[lang])}</span><b>${money(p)}</b></li>`).join("");
-  $("#coffeeList").innerHTML = li(D.coffee);
-  $("#softList").innerHTML = li(D.soft);
+  $("#wineRail").innerHTML = D.wines.map(([n, g, b, img, ty]) =>
+    `<article class="wine"><div class="ph"><img src="img/drinks/wine-${img}.webp" alt="${esc(n)}" loading="lazy" width="480" height="640"></div>
+      <div class="tx"><span class="ty">${esc(WTYPE[ty][lang])}</span><h3>${esc(n)}</h3>
+      <div class="pr"><span>${esc(t("glass"))}<b>${money(g)}</b></span>${b ? `<span>${esc(t("bottle"))}<b>${money(b)}</b></span>` : ""}</div></div></article>`).join("");
+  $("#softGrid").innerHTML = D.soft.map(([n, p, img]) =>
+    `<div class="soft"><img src="img/drinks/soft-${img}.webp" alt="" loading="lazy"><span>${esc(n[lang])}</span><b>${money(p)}</b></div>`).join("");
+  $("#coffeeList").innerHTML = D.coffee.map(([n, p]) => `<li><span>${esc(n[lang])}</span><b>${money(p)}</b></li>`).join("");
 }
+const rail = $("#wineRail");
+const railStep = dir => { const card = rail.querySelector(".wine"); const w = card ? card.offsetWidth + 20 : 280; rail.scrollBy({ left: (rtl() ? -dir : dir) * w, behavior: reduced ? "auto" : "smooth" }); };
+$("#wineNext").addEventListener("click", () => railStep(1));
+$("#winePrev").addEventListener("click", () => railStep(-1));
+rail.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation(); railStep(rtl() ? -1 : 1); } if (e.key === "ArrowLeft") { e.preventDefault(); e.stopPropagation(); railStep(rtl() ? 1 : -1); } });
 
 /* ---------- horaires (heure d'Israël) ---------- */
 function nowInIsrael() {

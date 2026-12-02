@@ -162,18 +162,34 @@ h3{font-size:22px;font-weight:500}
 @media(max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:12px}.dish .tx{padding:12px;grid-template-columns:1fr}.dish h3{font-size:17px}.dish p{font-size:13.5px}.dish .p{font-size:16px}}
 
 /* drinks */
-.drink-cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:auto}
+.drinks .sec-head{align-items:center}
+.scroll-btns{display:flex;gap:8px}
+.wine-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;max-width:1240px;margin:0 auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.wine{flex:0 0 clamp(200px,22vw,260px);scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .3s}
+.wine:hover{border-color:rgba(243,233,218,.3)}
+.wine .ph{aspect-ratio:3/4;overflow:hidden}
+.wine img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.wine:hover img{transform:scale(1.05)}
+.wine .tx{padding:14px 16px 18px}
+.wine .ty{font-size:13px;color:var(--olive);font-weight:500}
+.wine h3{font-size:18px;margin:4px 0 10px;min-height:2.1em}
+.wine .pr{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}
+.wine .pr b{display:block;color:var(--ink);font:500 18px "Frank Ruhl Libre",serif;white-space:nowrap}
+.drink-split{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:24px;max-width:1240px;margin:28px auto 0}
 .drink-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
-.drink-box h3{margin-bottom:12px}
-.wine-t{width:100%;border-collapse:collapse;font-size:15.5px}
-.wine-t th{text-align:start;font-weight:400;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
-.wine-t td{padding:10px 8px;border-bottom:1px solid var(--line)}
-.wine-t td+td,.wine-t th+th{text-align:end;white-space:nowrap;font-variant-numeric:tabular-nums}
+.drink-box h3{margin-bottom:16px}
+.soft-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.soft{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:14px 8px 12px;border-radius:14px;background:rgba(243,233,218,.03);transition:background .3s}
+.soft:hover{background:rgba(243,233,218,.07)}
+.soft img{height:96px;width:auto;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5));transition:transform .4s}
+.soft:hover img{transform:translateY(-4px) rotate(-4deg)}
+.soft span{font-size:14px;line-height:1.3}
+.soft b{font-weight:500;font-size:15px;white-space:nowrap}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .list b{font-weight:500;white-space:nowrap}
-@media(max-width:1000px){.drink-cols{grid-template-columns:1fr 1fr}.wine{grid-column:1/-1}}
-@media(max-width:600px){.drink-cols{grid-template-columns:1fr}}
+@media(max-width:900px){.drink-split{grid-template-columns:1fr}}
+@media(max-width:600px){.scroll-btns{display:none}.soft-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.soft img{height:80px}}
 
 /* visit */
 .visit{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.1fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1340px;margin:auto;border-top:1px solid var(--line)}
