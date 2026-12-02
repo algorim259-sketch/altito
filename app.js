@@ -80,12 +80,14 @@ const roLayout = new ResizeObserver(layout); roLayout.observe(stage);
 
 /* ingrédients : vraies photos détourées (img/ing) */
 const SPOTS = [ // x, y (% du stage), largeur %, rotation
-  [14, 20, 19, -25], [86, 14, 15, 30], [10, 74, 14, 10], [86, 82, 17, -40], [52, 4, 12, 60]];
+  [13, 19, 25, -20], [86, 15, 21, 25], [11, 76, 21, 10], [86, 82, 23, -30], [52, 4, 16, 40]];
+const SCALE = { "basil-1": .95, "basil-2": .95, "basil-3": .9, cherry: .8, "cherry-vine": 1, "garlic-1": .8, "garlic-2": .75, "garlic-3": .75,
+  mozzarella: .7, "mozzarella-2": .7, mushroom: 1.15, truffle: .95, parmesan: .95, olives: 1, onion: 1.05, "onion-half": .9, anchovy: 1 };
 function showTops(p, first) {
   if (D.showTops === false) { topsBox.innerHTML = ""; return; }
   $$(".top-i", topsBox).forEach(el => { el.classList.remove("enter", "idle"); el.classList.add("leave"); setTimeout(() => el.remove(), 460); });
   p.tops.forEach((k, i) => {
-    let [x, y, w, r] = SPOTS[i];
+    let [x, y, w, r] = SPOTS[i]; w *= SCALE[k] || 1;
     if (rtl()) x = 100 - x;
     const el = document.createElement("div");
     el.className = "top-i enter";

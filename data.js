@@ -1,7 +1,7 @@
 /* ALTITO — contenu du site (menu + textes en 3 langues).
    Prix en shekels. Source : menu BringIt (déc. 2026), descriptions nettoyées. */
 window.ALTITO = {
-  showTops: false,                              // ingrédients autour des pizzas : true pour les afficher
+  showTops: true,                               // ingrédients autour des pizzas : true pour les afficher
   orderUrl: "https://altito.co.il/",            // lien de commande BringIt (à mettre à jour si le site prend le domaine)
   phone: "055-773-8980",
   phoneIntl: "+972557738980",
@@ -12,32 +12,32 @@ window.ALTITO = {
   review: "https://search.google.com/local/writereview?placeid=ChIJUSnUErZLHRUR7i_06zwVoBE",
 
   pizzas: [
-    { id: "margherita", price: 45, tops: ["basil-1","cherry","mozzarella","basil-2","tomato"],
+    { id: "margherita", price: 45, tops: ["basil-2","cherry-vine","mozzarella","basil-1","cherry"],
       name: { he: "מרגריטה", en: "Margherita", fr: "Margherita" },
       desc: { he: "עגבניות סן מרצאנו · מוצרלה · בזיליקום · פרמזן",
               en: "San Marzano tomatoes · mozzarella · basil · parmesan",
               fr: "Tomates San Marzano · mozzarella · basilic · parmesan" } },
-    { id: "basilico", price: 56, tops: ["basil-2","tomato","garlic-1","basil-3","cherry"],
+    { id: "basilico", price: 56, tops: ["basil-3","cherry","garlic-2","basil-1","garlic-1"],
       name: { he: "בזיליקו", en: "Basilico", fr: "Basilico" },
       desc: { he: "רוטב עגבניות · מוצרלה · פרוסות עגבנייה · שום קונפי · פרסיאד · מיקרו בזיליקום",
               en: "Tomato sauce · mozzarella · sliced tomatoes · garlic confit · persillade · micro basil",
               fr: "Sauce tomate · mozzarella · tranches de tomate · ail confit · persillade · micro-basilic" } },
-    { id: "cipolla", price: 59, tops: ["basil-1","olive-1","mozzarella","olive-2","basil-3"],
+    { id: "cipolla", price: 59, tops: ["onion","olives","basil-2","onion-half","basil-3"],
       name: { he: "לה צ'יפולה", en: "La Cipolla", fr: "La Cipolla" },
       desc: { he: "קרם פרש · בצל מקורמל · בצל קונפי · זיתים שחורים · בזיליקום",
               en: "Crème fraîche · caramelised onion · onion confit · black olives · basil",
               fr: "Crème fraîche · oignon caramélisé · oignon confit · olives noires · basilic" } },
-    { id: "formaggi", price: 59, tops: ["mozzarella","basil-3","mozzarella","basil-1","basil-2"],
+    { id: "formaggi", price: 59, tops: ["parmesan","mozzarella","basil-1","mozzarella-2","basil-3"],
       name: { he: "4 גבינות", en: "Quattro Formaggi", fr: "4 Fromages" },
       desc: { he: "ארבע גבינות על בצק נפוליטני",
               en: "Four cheeses on Neapolitan dough",
               fr: "Quatre fromages sur pâte napolitaine" } },
-    { id: "napolitana", price: 67, tops: ["basil-3","olive-1","tomato","olive-2","basil-1"],
+    { id: "napolitana", price: 67, tops: ["anchovy","olives","basil-2","cherry","basil-3"],
       name: { he: "נפוליטנה", en: "Napoletana", fr: "Napolitaine" },
       desc: { he: "רוטב עגבניות · גבינה · אנשובי · זיתים שחורים · פרמזן · בזיליקום",
               en: "Tomato sauce · cheese · anchovies · black olives · parmesan · basil",
               fr: "Sauce tomate · fromage · anchois · olives noires · parmesan · basilic" } },
-    { id: "tartufo", price: 67, tops: ["basil-2","mozzarella","basil-3","basil-1","mozzarella"],
+    { id: "tartufo", price: 67, tops: ["mushroom","truffle","basil-1","parmesan","basil-3"],
       name: { he: "אל טרטופו", en: "Al Tartufo", fr: "Al Tartufo" },
       desc: { he: "קרם פרש · פטריות פורטובלו · כמהין · פרמזן",
               en: "Crème fraîche · portobello mushrooms · truffle · parmesan",
