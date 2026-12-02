@@ -7,7 +7,8 @@ const money = n => `<bdi class="nowrap">₪${n}</bdi>`;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mod = (a, n) => ((a % n) + n) % n;
 
-{ const m = location.search.match(/palette=(bordeaux|blanc)/); if (m) document.documentElement.classList.add(m[1]); }
+// palette : bordeaux par défaut ; ?palette=noir ou ?palette=blanc pour les autres maquettes
+{ const m = location.search.match(/palette=(bordeaux|blanc|noir)/); if (m) { const c = document.documentElement.classList; c.remove("bordeaux", "blanc"); if (m[1] !== "noir") c.add(m[1]); } }
 let lang = "he";
 try { lang = localStorage.getItem("altito-lang") || (navigator.language || "he").slice(0, 2); } catch (e) {}
 if (!I[lang]) lang = "he";
@@ -32,7 +33,7 @@ function openSheet(item, img, round) {
       <ul>${parts(item.desc[lang]).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <div class="cta"><a class="btn btn-wine" href="${esc(D.orderUrl)}">${esc(t("order"))}</a></div></div>`;
   if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
-  stopAuto();
+  stopAuto(); paStop();
 }
 $("#sheetClose").addEventListener("click", () => sheet.close());
 sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
@@ -83,7 +84,8 @@ const roLayout = new ResizeObserver(layout); roLayout.observe(stage);
 const SPOTS = [ // x, y (% du stage), largeur %, rotation
   [13, 19, 25, -20], [86, 15, 21, 25], [11, 76, 21, 10], [86, 82, 23, -30], [52, 4, 16, 40]];
 const SCALE = { "basil-1": .95, "basil-2": .95, "basil-3": .9, cherry: .8, "cherry-vine": 1, "garlic-1": .8, "garlic-2": .75, "garlic-3": .75,
-  mozzarella: .7, "mozzarella-2": .7, mushroom: 1.15, truffle: .95, parmesan: .95, olives: 1, onion: 1.05, "onion-half": .9, anchovy: 1 };
+  mozzarella: .7, "mozzarella-2": .7, mushroom: 1.15, truffle: .95, parmesan: .95, olives: 1, onion: 1.05, "onion-half": .9, anchovy: 1,
+  chili: .85, chilis: 1.1, "dried-tomatoes": 1, "pine-nuts": .95, spaghetti: 1.05, "olive-oil": 1.35, "truffle-oil": 1.3 };
 function showTops(p, first, box = topsBox, spots = SPOTS) {
   if (D.showTops === false) { box.innerHTML = ""; return; }
   $$(".top-i", box).forEach(el => { el.classList.remove("enter", "idle"); el.classList.add("leave"); setTimeout(() => el.remove(), 460); });
@@ -190,20 +192,56 @@ function pastaCaption() {
   $("#paName").textContent = p.name[lang]; $("#paPrice").innerHTML = money(p.price);
   plate.alt = p.name[lang];
 }
-function serve(i) {
+function serve(i, dir) {
   if (plating || i === pastaIdx) return;
-  plating = true; pastaIdx = i;
+  plating = true;
+  if (!dir) { let d = mod(i - pastaIdx, D.pastas.length); dir = d <= D.pastas.length / 2 ? 1 : -1; }
+  pastaIdx = i;
+  plate.style.setProperty("--d", (rtl() ? -dir : dir));
   $$("#pastaRows button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
-  plate.classList.remove("in"); plate.classList.add("out");
+  $("#paNum").textContent = i + 1;
+  plate.classList.remove("in", "idle"); plate.classList.add("out");
   setTimeout(() => {
     plate.src = `img/pasta-${D.pastas[i].id}.webp`; pastaCaption();
     plate.classList.remove("out"); void plate.offsetWidth; plate.classList.add("in");
     showTops(D.pastas[i], false, $("#paTops"), PA_SPOTS);
     plating = false;
-  }, reduced ? 0 : 380);
+  }, reduced ? 0 : 430);
+  paRestartBar();
 }
-$("#pastaRows").addEventListener("click", e => { const b = e.target.closest("button"); if (b) serve(+b.dataset.i); });
-plate.addEventListener("click", () => openSheet(D.pastas[pastaIdx], plate.src, true));
+plate.addEventListener("animationend", e => { if (e.animationName === "plate-in") { plate.classList.remove("in"); plate.classList.add("idle"); } });
+const paStep = dir => serve(mod(pastaIdx + dir, D.pastas.length), dir);
+$("#paNext").addEventListener("click", () => { paStep(1); paStart(); });
+$("#paPrev").addEventListener("click", () => { paStep(-1); paStart(); });
+
+/* défilement automatique des pâtes quand la section est visible */
+const paBar = $("#paBar"), paStage = $(".pa-stage");
+let paTimer = null, paVisible = false, paHover = false;
+function paRestartBar() { paBar.classList.remove("run"); void paBar.offsetWidth; if (paTimer) paBar.classList.add("run"); }
+function paStop() { clearInterval(paTimer); paTimer = null; paBar.classList.remove("run"); }
+function paStart() {
+  paStop(); if (reduced || !paVisible || paHover || sheet.open || document.hidden) return;
+  paBar.style.setProperty("--dur", AUTO + "ms");
+  paTimer = setInterval(() => paStep(1), AUTO); paRestartBar();
+}
+const paIO = new IntersectionObserver(es => { paVisible = es[0].isIntersecting; paVisible ? paStart() : paStop(); }, { threshold: .35 });
+paIO.observe($("#pastas"));
+$("#pastas").addEventListener("mouseenter", () => { paHover = true; paStop(); });
+$("#pastas").addEventListener("mouseleave", () => { paHover = false; paStart(); });
+document.addEventListener("visibilitychange", () => document.hidden ? paStop() : paStart());
+sheet.addEventListener("close", () => paStart());
+
+/* glisser au doigt sur l'assiette ; un simple appui ouvre la fiche */
+let psx = null, pswiped = false;
+paStage.addEventListener("pointerdown", e => { psx = e.clientX; pswiped = false; });
+paStage.addEventListener("pointerup", e => {
+  if (psx === null) return;
+  const dx = e.clientX - psx; psx = null;
+  if (Math.abs(dx) > 50) { pswiped = true; paStep((dx < 0) !== rtl() ? 1 : -1); paStart(); }
+});
+paStage.style.touchAction = "pan-y";
+$("#pastaRows").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { serve(+b.dataset.i); paStart(); } });
+plate.addEventListener("click", () => { if (!pswiped) openSheet(D.pastas[pastaIdx], plate.src, true); });
 plate.style.cursor = "pointer";
 
 /* ---------- entrées / salades / desserts ---------- */
@@ -263,7 +301,7 @@ function applyLang(l, first) {
   document.documentElement.dir = rtl() ? "rtl" : "ltr";
   $$("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
-  $("#pzTotal").textContent = N;
+  $("#pzTotal").textContent = N; $("#paTotal").textContent = D.pastas.length;
   layout(); heroText(false); showTops(D.pizzas[cur()], true); showTops(D.pastas[pastaIdx], true, $("#paTops"), PA_SPOTS);
   renderPizzaRows(); renderPastaRows(); renderDishes(false); renderDrinks(); renderHours();
 }

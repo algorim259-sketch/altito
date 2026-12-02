@@ -138,14 +138,16 @@ h3{font-size:22px;font-weight:500}
 .pa-stage{position:relative;width:min(100%,560px);aspect-ratio:1;justify-self:start;display:grid;place-items:center}
 .pa-stage::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,var(--plate1) 0%,var(--plate2) 62%,transparent 63%),repeating-conic-gradient(from 0deg,rgb(var(--tint) / .05) 0 2deg,transparent 2deg 12deg);box-shadow:0 0 0 1px var(--line)}
 .plate{position:relative;width:84%;border-radius:50%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.6));z-index:1}
-.plate.in{animation:plate-in .9s cubic-bezier(.2,.8,.2,1) both}
-.plate.out{animation:plate-out .4s ease-in forwards}
-@keyframes plate-in{from{opacity:0;transform:translateX(40%) rotate(160deg) scale(.85)}}
-@keyframes plate-out{to{opacity:0;transform:translateX(-40%) rotate(-120deg) scale(.85)}}
-[dir=rtl] .plate.in{animation-name:plate-in-r}
-[dir=rtl] .plate.out{animation-name:plate-out-r}
-@keyframes plate-in-r{from{opacity:0;transform:translateX(-40%) rotate(-160deg) scale(.85)}}
-@keyframes plate-out-r{to{opacity:0;transform:translateX(40%) rotate(120deg) scale(.85)}}
+.plate.in{animation:plate-in .95s cubic-bezier(.2,.8,.2,1) both}
+.plate.out{animation:plate-out .45s cubic-bezier(.5,0,.8,.4) forwards}
+.plate.idle{animation:plate-spin 60s linear infinite}
+.plate{transform-origin:50% 230%}
+.plate.idle{transform-origin:50% 50%}
+/* arc de plateau tournant : l'assiette sort d'un côté, la suivante arrive de l'autre */
+@keyframes plate-in{from{opacity:0;transform:rotate(calc(var(--d,1) * 48deg)) scale(.9)}}
+@keyframes plate-out{to{opacity:0;transform:rotate(calc(var(--d,1) * -48deg)) scale(.9)}}
+@keyframes plate-spin{to{transform:rotate(360deg)}}
+.pa-pager{margin:22px 0 6px}
 .steam{position:absolute;top:-6%;left:30%;width:40%;z-index:2;pointer-events:none}
 .steam path{fill:none;stroke:rgba(255,255,255,.35);stroke-width:5;stroke-linecap:round;stroke-dasharray:40 200;animation:steam 3.2s linear infinite;filter:blur(2px)}
 .steam path:nth-child(2){animation-delay:-1.1s}

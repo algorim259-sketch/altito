@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="bordeaux">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Altito Pizza Pasta Vino</title>
 <meta name="description" content="ALTITO — pizzeria napolitaine, pâtes et vins italiens, casher, Tours Azrieli, Tel Aviv.">
-<meta name="theme-color" content="#13100E">
+<meta name="theme-color" content="#3B0D18">
 <link rel="icon" href="img/logo-sign.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,13 +75,19 @@
   <div class="pa-list">
     <h2 data-t="pastaTitle"></h2>
     <p class="lead" data-t="pastaLead"></p>
+    <div class="pager pa-pager">
+      <button class="arrow" type="button" id="paPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="count"><b id="paNum">1</b> / <span id="paTotal">7</span></span>
+      <button class="arrow" type="button" id="paNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span class="progress"><i id="paBar"></i></span>
+    </div>
     <ul class="rows" id="pastaRows" role="listbox"></ul>
   </div>
   <div class="pa-stage">
     <svg class="steam" viewBox="0 0 200 160" aria-hidden="true">
       <path d="M60 150c-14-24 14-38 0-62s14-38 0-62"/><path d="M100 150c-14-24 14-38 0-62s14-38 0-62"/><path d="M140 150c-14-24 14-38 0-62s14-38 0-62"/>
     </svg>
-    <img id="pastaPlate" class="plate" src="img/pasta-pomodoro.webp" alt="">
+    <img id="pastaPlate" class="plate idle" src="img/pasta-pomodoro.webp" alt="">
     <div class="tops" id="paTops" aria-hidden="true"></div>
     <div class="pa-caption"><b id="paName"></b><span id="paPrice"></span></div>
   </div>
