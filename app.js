@@ -67,13 +67,20 @@ function layout() {
   ring.style.transition = "none";
   ring.style.transform = `rotate(${-SG * pos * STEP}deg)`;
   void ring.offsetWidth; ring.style.transition = "";
+  visibility();
+}
+// seule la pizza affichée est visible (plus les voisines sur grand écran)
+function visibility() {
+  slots.forEach((el, i) => {
+    let d = Math.abs(mod(i - cur(), N)); d = Math.min(d, N - d);
+    el.classList.toggle("off", narrow.matches ? d > 0 : d > 1);
+  });
 }
 const roLayout = new ResizeObserver(layout); roLayout.observe(stage);
 
-/* ingrédients */
-const VB = { basil: "0 0 100 60", cherry: "0 0 80 80", slice: "0 0 80 80", mozza: "0 0 80 70", garlic: "0 0 60 80", onion: "0 0 80 80", olive: "0 0 80 60", anchovy: "0 0 120 40", wedge: "0 0 100 80", cube: "0 0 70 70", mushroom: "0 0 90 80", truffle: "0 0 80 80" };
+/* ingrédients : vraies photos détourées (img/ing) */
 const SPOTS = [ // x, y (% du stage), largeur %, rotation
-  [17, 22, 15, -25], [84, 14, 12, 30], [12, 70, 11, 10], [86, 80, 14, -40], [50, 5, 10, 60]];
+  [14, 20, 19, -25], [86, 14, 15, 30], [10, 74, 14, 10], [86, 82, 17, -40], [52, 4, 12, 60]];
 function showTops(p, first) {
   $$(".top-i", topsBox).forEach(el => { el.classList.remove("enter", "idle"); el.classList.add("leave"); setTimeout(() => el.remove(), 460); });
   p.tops.forEach((k, i) => {
@@ -82,7 +89,7 @@ function showTops(p, first) {
     const el = document.createElement("div");
     el.className = "top-i enter";
     el.style.cssText = `--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--fx:${(x - 50) * 9}px;--fy:${(y - 50) * 9}px;animation-delay:${first ? 200 + i * 90 : 380 + i * 90}ms`;
-    el.innerHTML = `<svg viewBox="${VB[k]}"><use href="#t-${k}"/></svg>`;
+    el.innerHTML = `<img src="img/ing/${k}.webp" alt="" draggable="false">`;
     el.addEventListener("animationend", () => { if (el.classList.contains("enter")) { el.classList.remove("enter"); el.classList.add("idle"); } }, { once: true });
     topsBox.appendChild(el);
   });
@@ -109,6 +116,7 @@ function go(dir) {
   if (busy) return;
   busy = true; pos += dir;
   ring.style.transform = `rotate(${-SG * pos * STEP}deg)`;
+  visibility();
   heroText(true); showTops(D.pizzas[cur()], false); restartBar();
   setTimeout(() => { busy = false; }, reduced ? 0 : 1100);
 }
