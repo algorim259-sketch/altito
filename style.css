@@ -331,3 +331,18 @@ body.has-cart .cartbar{display:block}
 @media(max-width:700px){.sheet-in{grid-template-columns:1fr}.sheet-in .im{width:70%;margin:auto}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* téléphone : indices pour faire comprendre qu'on peut tourner la planche */
+.side{display:none}
+.swipe-hint{display:none}
+@media(max-width:900px){
+  .side{display:grid;place-items:center;position:absolute;top:50%;z-index:6;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid rgb(var(--tint) / .35);background:var(--glass);color:var(--ink);cursor:pointer;backdrop-filter:blur(6px)}
+  .side svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .side-l{left:4px}
+  .side-r{right:4px}
+  .swipe-hint{display:flex;align-items:center;gap:8px;position:absolute;left:50%;bottom:2%;z-index:6;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:var(--glass);border:1px solid rgb(var(--tint) / .25);color:var(--ink);font-size:14px;white-space:nowrap;backdrop-filter:blur(6px);transition:opacity .4s,transform .4s}
+  .swipe-hint .hand{width:22px;height:22px;fill:var(--ink);animation:swipe 1.6s ease-in-out infinite}
+  .swipe-hint.gone{opacity:0;transform:translateX(-50%) translateY(10px);pointer-events:none}
+}
+@keyframes swipe{0%,100%{transform:translateX(9px) rotate(8deg)}50%{transform:translateX(-9px) rotate(-8deg)}}
+.ring.nudge{transition:transform .45s cubic-bezier(.3,.8,.3,1)!important}

@@ -237,7 +237,7 @@ stage.addEventListener("pointerdown", e => { sx = e.clientX; });
 stage.addEventListener("pointerup", e => {
   if (sx === null) return;
   const dx = e.clientX - sx; sx = null;
-  if (Math.abs(dx) > 50) { go((dx < 0) !== rtl() ? 1 : -1); startAuto(); }
+  if (Math.abs(dx) > 50) { dismissHint(); go((dx < 0) !== rtl() ? 1 : -1); startAuto(); }
 });
 document.addEventListener("keydown", e => {
   if (sheet.open || cartDlg.open || !/Arrow(Left|Right)/.test(e.key) || e.target.closest("input,textarea,[role=tablist]")) return;
@@ -245,6 +245,30 @@ document.addEventListener("keydown", e => {
   const fwd = (e.key === "ArrowRight") !== rtl();
   go(fwd ? 1 : -1); startAuto();
 });
+
+/* téléphone : flèches sur les côtés + indice « glissez » + petite secousse de la planche */
+const hint = $("#swipeHint");
+let swiped = false;
+try { swiped = localStorage.getItem("altito-swiped") === "1"; } catch (e) {}
+function dismissHint() {
+  if (swiped) return; swiped = true; hint.classList.add("gone");
+  try { localStorage.setItem("altito-swiped", "1"); } catch (e) {}
+}
+if (swiped) hint.classList.add("gone");
+// flèche gauche/droite : sens visuel (la pizza suivante arrive par la droite en LTR, par la gauche en hébreu)
+$("#sideL").addEventListener("click", () => { dismissHint(); go(rtl() ? 1 : -1); startAuto(); });
+$("#sideR").addEventListener("click", () => { dismissHint(); go(rtl() ? -1 : 1); startAuto(); });
+function nudge() {
+  if (swiped || busy || reduced || !narrow.matches || sheet.open || cartDlg.open) return;
+  const base = -SG * pos * STEP;
+  ring.classList.add("nudge");
+  ring.style.transform = `rotate(${base + SG * 14}deg)`;
+  setTimeout(() => { ring.style.transform = `rotate(${base - SG * 5}deg)`; }, 420);
+  setTimeout(() => { ring.style.transform = `rotate(${base}deg)`; }, 760);
+  setTimeout(() => ring.classList.remove("nudge"), 1250);
+}
+setTimeout(nudge, 1400);
+setTimeout(nudge, 4200);
 
 /* lecture automatique */
 const bar = $("#bar");
@@ -387,6 +411,7 @@ function applyLang(l) {
   document.documentElement.dir = rtl() ? "rtl" : "ltr";
   $$("[data-t]").forEach(el => { const v = t(el.dataset.t); if (typeof v === "string") el.textContent = v; });
   $$("[data-alt]").forEach(el => { el.alt = t(el.dataset.alt); });
+  $("#sideL").setAttribute("aria-label", t(rtl() ? "nextPizza" : "prevPizza")); $("#sideR").setAttribute("aria-label", t(rtl() ? "prevPizza" : "nextPizza"));
   $$(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   $("#pzTotal").textContent = N; $("#paTotal").textContent = D.pastas.length;
   layout(); heroText(false); showTops(D.pizzas[cur()], true); showTops(D.pastas[pastaIdx], true, $("#paTops"), PA_SPOTS);

@@ -1,6 +1,7 @@
 /* Textes de l'interface — hébreu (par défaut), anglais, français */
 window.I18N = {
   he: {
+    swipeHint: "החליקו כדי לסובב", prevPizza: "הפיצה הקודמת", nextPizza: "הפיצה הבאה",
     skip: "דלגו לתפריט", cart: "הזמנה", add: "הוספה", added: "נוסף להזמנה:", f1short: "התפחה", proofGoogle: "ביקורות בגוגל",
     tabPizzas: "פיצות", tabDrinks: "שתייה", cartTitle: "ההזמנה שלכם", pickupNote: "איסוף עצמי ממגדלי עזריאלי. ההזמנה נשלחת למסעדה בוואטסאפ.",
     cartEmpty: "ההזמנה ריקה. הוסיפו מנות מהתפריט.", total: "סה״כ", yourName: "שם (לא חובה)", orderNote: "הערות להזמנה",
@@ -29,6 +30,7 @@ window.I18N = {
     review: "ביקורת בגוגל", footNote: "© ALTITO · פיצה, פסטה ויין · מגדלי עזריאלי, תל אביב"
   },
   en: {
+    swipeHint: "Swipe to turn", prevPizza: "Previous pizza", nextPizza: "Next pizza",
     skip: "Skip to menu", cart: "Order", add: "Add", added: "Added to order:", f1short: "dough proofing", proofGoogle: "Google reviews",
     tabPizzas: "Pizzas", tabDrinks: "Drinks", cartTitle: "Your order", pickupNote: "Takeaway from Azrieli Towers. Your order is sent to the restaurant on WhatsApp.",
     cartEmpty: "Your order is empty. Add dishes from the menu.", total: "Total", yourName: "Name (optional)", orderNote: "Notes for the kitchen",
@@ -57,6 +59,7 @@ window.I18N = {
     review: "Google review", footNote: "© ALTITO · pizza, pasta & wine · Azrieli Towers, Tel Aviv"
   },
   fr: {
+    swipeHint: "Glissez pour tourner", prevPizza: "Pizza précédente", nextPizza: "Pizza suivante",
     skip: "Aller à la carte", cart: "Commande", add: "Ajouter", added: "Ajouté :", f1short: "de pousse", proofGoogle: "Avis Google",
     tabPizzas: "Pizzas", tabDrinks: "Boissons", cartTitle: "Votre commande", pickupNote: "À emporter, Tours Azrieli. La commande est envoyée au restaurant sur WhatsApp.",
     cartEmpty: "Votre commande est vide. Ajoutez des plats depuis la carte.", total: "Total", yourName: "Nom (facultatif)", orderNote: "Remarques pour la cuisine",
